@@ -1,3 +1,0 @@
-# Beispielentwurf von NiWa Solutions. Nicht indexieren.
-User-agent: *
-Disallow: /

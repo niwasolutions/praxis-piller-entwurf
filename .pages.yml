@@ -1,0 +1,210 @@
+# Redaktionsbereich (Pages CMS, https://app.pagescms.org) für Entwurf 2 der Praxis Piller.
+# Nur Alltagsinhalte sind pflegbar. Design, Barrierefreiheit, Impressum und Datenschutz bleiben im Code.
+media:
+  input: inhalte/bilder
+  output: /bilder
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+settings:
+  commit:
+    templates:
+      create: "Inhalt angelegt: {path} (Pages CMS)"
+      update: "Inhalt geändert: {path} (Pages CMS)"
+      delete: "Inhalt gelöscht: {path} (Pages CMS)"
+      rename: "Inhalt umbenannt: {oldPath} zu {newPath} (Pages CMS)"
+
+content:
+  - name: hinweis
+    label: Hinweisbanner (Urlaub, Schließung)
+    type: file
+    path: inhalte/hinweis.json
+    format: json
+    fields:
+      - name: aktiv
+        label: Banner anzeigen
+        type: boolean
+        default: false
+        description: Einschalten, damit der gelbe Hinweis oben auf allen Seiten erscheint. Nach dem Speichern ist er in etwa 2 Minuten online.
+      - name: text
+        label: Text des Hinweises
+        type: string
+        options:
+          maxlength: 200
+        description: "Kurz und sachlich, zum Beispiel: Vom 23.12. bis 2.1. ist die Praxis geschlossen. In dringenden Fällen: Ärztlicher Bereitschaftsdienst 116117."
+      - name: von
+        label: Anzeigen ab (optional)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: Leer lassen, wenn der Hinweis sofort erscheinen soll.
+      - name: bis
+        label: Anzeigen bis (optional)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: Nach diesem Tag verschwindet der Hinweis automatisch. Leer lassen für unbegrenzt.
+
+  - name: oeffnungszeiten
+    label: Öffnungszeiten
+    type: file
+    path: inhalte/oeffnungszeiten.json
+    format: json
+    fields:
+      - name: zeilen
+        label: Zeiten
+        type: object
+        list:
+          collapsible:
+            summary: "{tage}"
+        description: "Eine Zeile pro Tagesgruppe. Solange hier nichts steht, zeigt die Seite einen gelben Platzhalter."
+        fields:
+          - name: tage
+            label: Tage
+            type: string
+            required: true
+            description: "Zum Beispiel: Montag bis Donnerstag"
+          - name: zeiten
+            label: Uhrzeiten
+            type: string
+            required: true
+            description: "Zum Beispiel: 8:00 bis 12:00 Uhr und 14:00 bis 18:00 Uhr"
+      - name: zusatz
+        label: Zusatzhinweis
+        type: text
+        options:
+          maxlength: 300
+        description: "Zum Beispiel: Individuelle Termine und Hausbesuche nach Absprache."
+
+  - name: meldungen
+    label: Aktuelle Meldungen (Startseite)
+    type: file
+    path: inhalte/meldungen.json
+    format: json
+    list: true
+    fields:
+      - name: titel
+        label: Überschrift
+        type: string
+        required: true
+        options:
+          maxlength: 80
+      - name: datum
+        label: Datum der Meldung
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: text
+        label: Text
+        type: text
+        options:
+          maxlength: 600
+        description: "Sachlich bleiben. Heilmittelwerbegesetz: keine Heilversprechen, keine Erfolgsgarantien, keine Vorher/Nachher-Aussagen, keine Patientenzitate. Die Startseite zeigt die 3 neuesten Meldungen."
+      - name: sichtbar_bis
+        label: Anzeigen bis (optional)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: Danach verschwindet die Meldung automatisch.
+      - name: aktiv
+        label: Anzeigen
+        type: boolean
+        default: true
+
+  - name: team
+    label: Team
+    type: file
+    path: inhalte/team.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: rolle
+        label: Rolle
+        type: string
+        required: true
+        description: "Zum Beispiel: Physiotherapeutin, Ergotherapeut, Empfang"
+      - name: qualifikationen
+        label: Qualifikationen und Schwerpunkte
+        type: string
+        list: true
+        description: "Eine Angabe pro Zeile, zum Beispiel: Manuelle Therapie. Nur tatsächlich erworbene Qualifikationen."
+      - name: bild
+        label: Foto (optional)
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
+        description: Hochformat, mindestens 600 x 750 Pixel. Wird automatisch zugeschnitten, Standortdaten (EXIF) werden entfernt.
+      - name: alt
+        label: Bildbeschreibung (Pflicht bei Foto)
+        type: string
+        options:
+          maxlength: 150
+        description: "Pflicht, sobald ein Foto da ist. Beschreibt das Bild für blinde Menschen, zum Beispiel: Erika Muster lächelt, im Hintergrund der Trainingsraum. Ohne Beschreibung wird das Foto nicht gezeigt."
+      - name: einwilligung
+        label: Schriftliche Einwilligung zur Veröffentlichung liegt vor
+        type: boolean
+        default: false
+        description: Name und Foto erscheinen erst, wenn dieses Häkchen gesetzt ist (Datenschutz).
+
+  - name: stellen
+    label: Stellenangebote
+    type: file
+    path: inhalte/stellen.json
+    format: json
+    list: true
+    fields:
+      - name: titel
+        label: Stelle
+        type: string
+        required: true
+        description: "Mit (m/w/d), zum Beispiel: Physiotherapeut (m/w/d)"
+      - name: umfang
+        label: Umfang
+        type: string
+        description: "Zum Beispiel: Vollzeit oder Teilzeit"
+      - name: beschreibung
+        label: Beschreibung (optional)
+        type: text
+        options:
+          maxlength: 600
+      - name: aktiv
+        label: Anzeigen
+        type: boolean
+        default: true
+
+  - name: kurse
+    label: Kurse
+    type: file
+    path: inhalte/kurse.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Kursname
+        type: string
+        required: true
+      - name: beschreibung
+        label: Kurzbeschreibung
+        type: string
+        options:
+          maxlength: 160
+        description: "Was passiert im Kurs. Heilmittelwerbegesetz: keine Heilversprechen wie heilt, garantiert oder schmerzfrei."
+      - name: termine
+        label: Termine (optional)
+        type: string
+        description: "Zum Beispiel: dienstags 18:00 bis 19:00 Uhr, ab 13. Januar"
+      - name: preis
+        label: Preis (optional)
+        type: string
+        description: "Zum Beispiel: 10er-Karte 120 Euro. Zuschuss der Krankenkasse nur nennen, wenn er sicher ist."
+      - name: aktiv
+        label: Anzeigen
+        type: boolean
+        default: true

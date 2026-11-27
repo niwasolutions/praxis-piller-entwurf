@@ -1,0 +1,18 @@
+{
+  "kurzname": "Praxis Piller",
+  "offizieller_name": {"wert": null, "bestaetigt": false, "hinweis": "Seitentitel, Google und Facebook: Krankengymnastik und Ergotherapie Birgit Piller. Impressum: Nikolas und Birgit Piller."},
+  "inhaber": {"wert": "Nikolas und Birgit Piller", "bestaetigt": false, "quelle": "https://www.praxis-piller.de/about/"},
+  "telefon_anzeige": "08331 48989",
+  "telefon_link": "+49833148989",
+  "telefon_schema": "+49 8331 48989",
+  "email": {"wert": null, "bestaetigt": false, "varianten": ["kontakt@praxis-piller.de", "info@praxis-piller.de"]},
+  "oeffnungszeiten": {"bestaetigt": false, "varianten": {
+    "A (Fußzeile der heutigen Website)": "Montag bis Donnerstag 7:00 bis 12:00 Uhr und 13:00 bis 18:00 Uhr, Freitag 7:00 bis 12:00 Uhr",
+    "B (Kontaktseite der heutigen Website)": "Montag bis Donnerstag 8:00 bis 12:00 Uhr und 14:00 bis 19:00 Uhr, Freitag 8:00 bis 12:00 Uhr",
+    "C (Google-Profil laut Ist-Analyse)": "Montag bis Donnerstag 8:00 bis 12:00 Uhr und 14:00 bis 18:00 Uhr, Freitag 8:00 bis 12:00 Uhr"},
+    "gemeinsam": "Individuelle Termine und Hausbesuche nach Absprache."},
+  "standorte": [
+    {"id": "haupt", "name": "Hauptpraxis", "strasse": "Lindentorstraße 22", "plz": "87700", "ort": "Memmingen", "zusatz": "im Postgebäude, Erdgeschoss, Haupteingang links"},
+    {"id": "hof", "name": "Therapiehof (Ergotherapie)", "strasse": "Stadtweiherstraße 88", "plz": "87700", "ort": "Memmingen", "zusatz": "Zweigstelle seit 1. Januar 2026"}
+  ]
+}

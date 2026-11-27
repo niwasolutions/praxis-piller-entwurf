@@ -1,0 +1,58 @@
+# Baut beide Entwürfe, prüft sie mit axe-core und veröffentlicht auf GitHub Pages.
+# Läuft bei jedem Push auf main (auch Speichern im Pages CMS), täglich nachts (Zeiträume von
+# Hinweisen und Meldungen) und manuell. Bei Barrierefreiheitsfehlern wird NICHT veröffentlicht.
+name: Bauen, prüfen, veröffentlichen
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 23 * * *"   # 0:05 Uhr deutscher Winterzeit
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Pillow (Bilder verkleinern, EXIF entfernen)
+        run: pip install pillow
+      - name: Beide Entwürfe bauen
+        run: generator/build-all.sh "$GITHUB_WORKSPACE/_site"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: a11y-test/package-lock.json
+      - name: axe-core installieren
+        working-directory: a11y-test
+        run: npm ci
+      - name: Barrierefreiheit prüfen (Entwurf 1 und 2)
+        working-directory: a11y-test
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/_site" >/dev/null 2>&1 &
+          sleep 2
+          CHROME="$(command -v google-chrome || command -v chromium)" BASE=http://127.0.0.1:8767/ REPORT=axe-v1.json node run.js
+          CHROME="$(command -v google-chrome || command -v chromium)" BASE=http://127.0.0.1:8767/v2/ REPORT=axe-v2.json node run.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
