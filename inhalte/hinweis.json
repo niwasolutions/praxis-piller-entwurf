@@ -1,6 +1,6 @@
 {
-  "aktiv": true,
-  "text": "TEST: Dies ist ein Testhinweis aus dem Redaktionsbereich.",
+  "aktiv": false,
+  "text": "",
   "von": "",
   "bis": ""
 }

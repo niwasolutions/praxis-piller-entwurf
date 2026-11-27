@@ -41,8 +41,12 @@ jobs:
         run: |
           python3 -m http.server 8767 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/_site" >/dev/null 2>&1 &
           sleep 2
-          CHROME="$(command -v google-chrome || command -v chromium)" BASE=http://127.0.0.1:8767/ REPORT=axe-v1.json node run.js
-          CHROME="$(command -v google-chrome || command -v chromium)" BASE=http://127.0.0.1:8767/v2/ REPORT=axe-v2.json node run.js
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          BASE=http://127.0.0.1:8767/ REPORT=axe-v1.json node run.js > v1.log 2>&1 & p1=$!
+          BASE=http://127.0.0.1:8767/v2/ REPORT=axe-v2.json node run.js > v2.log 2>&1 & p2=$!
+          s=0; wait $p1 || s=1; wait $p2 || s=1
+          echo "== Entwurf 1"; cat v1.log; echo "== Entwurf 2"; cat v2.log
+          exit $s
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
