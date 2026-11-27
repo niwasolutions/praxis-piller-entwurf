@@ -212,6 +212,11 @@ def assets(root, out):
     assert MQ_V1 in js
     js = js.replace(MQ_V1, MQ_V2) + "\n" + (HERE / "v2.js").read_text(encoding="utf-8")
     (a / "site.js").write_text(js, encoding="utf-8")
+    bilder_kopieren(out)
+
+
+def bilder_kopieren(out):
+    """Teamfotos verkleinern, zuschneiden, EXIF entfernen; Warnungen ausgeben (auch für Entwurf 3)."""
     if BILDER:
         (out / "bilder").mkdir(exist_ok=True)
         try:

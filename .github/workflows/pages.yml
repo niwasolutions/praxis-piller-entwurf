@@ -1,4 +1,4 @@
-# Baut beide Entwürfe, prüft sie mit axe-core und veröffentlicht auf GitHub Pages.
+# Baut alle drei Entwürfe, prüft sie mit axe-core und veröffentlicht auf GitHub Pages.
 # Läuft bei jedem Push auf main (auch Speichern im Pages CMS), täglich nachts (Zeiträume von
 # Hinweisen und Meldungen) und manuell. Bei Barrierefreiheitsfehlern wird NICHT veröffentlicht.
 name: Bauen, prüfen, veröffentlichen
@@ -36,7 +36,7 @@ jobs:
       - name: axe-core installieren
         working-directory: a11y-test
         run: npm ci
-      - name: Barrierefreiheit prüfen (Entwurf 1 und 2)
+      - name: Barrierefreiheit prüfen (Entwurf 1, 2 und 3)
         working-directory: a11y-test
         run: |
           python3 -m http.server 8767 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/_site" >/dev/null 2>&1 &
@@ -44,8 +44,9 @@ jobs:
           export CHROME="$(command -v google-chrome || command -v chromium)"
           BASE=http://127.0.0.1:8767/ REPORT=axe-v1.json node run.js > v1.log 2>&1 & p1=$!
           BASE=http://127.0.0.1:8767/v2/ REPORT=axe-v2.json node run.js > v2.log 2>&1 & p2=$!
-          s=0; wait $p1 || s=1; wait $p2 || s=1
-          echo "== Entwurf 1"; cat v1.log; echo "== Entwurf 2"; cat v2.log
+          BASE=http://127.0.0.1:8767/v3/ REPORT=axe-v3.json node run.js > v3.log 2>&1 & p3=$!
+          s=0; wait $p1 || s=1; wait $p2 || s=1; wait $p3 || s=1
+          echo "== Entwurf 1"; cat v1.log; echo "== Entwurf 2"; cat v2.log; echo "== Entwurf 3"; cat v3.log
           exit $s
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

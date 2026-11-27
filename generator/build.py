@@ -81,6 +81,9 @@ def page(path, title, desc, h1, body, crumb=None):
     if THEME == "v2":
         import theme_v2
         return theme_v2.page(path, title, desc, h1, body, crumb, globals())
+    if THEME == "v3":
+        import theme_v3
+        return theme_v3.page(path, title, desc, h1, body, crumb, globals())
     body = cms_default(body)
     depth = path.count("/")
     pre = "../" * depth if depth else "./"
@@ -627,6 +630,9 @@ def main():
     if THEME == "v2":
         import theme_v2
         theme_v2.assets(ROOT, OUT)
+    if THEME == "v3":
+        import theme_v3
+        theme_v3.assets(ROOT, OUT)
     (OUT / "robots.txt").write_text("# Beispielentwurf von NiWa Solutions. Nicht indexieren.\nUser-agent: *\nDisallow: /\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     seen = []
