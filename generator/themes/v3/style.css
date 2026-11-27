@@ -215,6 +215,7 @@ legend+*{clear:both}
 
 /* Wortmarke: mobil eigene Zeile */
 @media (max-width:68.74rem){
+  .site-header{position:static}  /* mobil zweizeilig: nicht kleben, damit nichts verdeckt wird */
   .brand{flex:1 1 100%;padding-top:.25rem}
   .brand img{width:100%;max-width:22rem}
   .mobile-actions{margin-left:0;flex:1 1 100%;justify-content:space-between}
