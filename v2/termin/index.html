@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f5f5f7">
+<title>Terminanfrage (Entwurf 2) | Praxis Piller</title>
+<meta name="description" content="Unverbindliche Terminanfrage bei der Praxis Piller in Memmingen. Ohne Gesundheitsdaten. Oder rufen Sie an: 08331 48989.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Physiotherapy",
+   "@id": "#hauptpraxis",
+   "name": "Praxis Piller",
+   "telephone": "+49 8331 48989",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lindentorstraße 22",
+    "postalCode": "87700",
+    "addressLocality": "Memmingen",
+    "addressCountry": "DE"
+   }
+  },
+  {
+   "@type": "MedicalBusiness",
+   "@id": "#therapiehof",
+   "name": "Therapiehof Praxis Piller Ergotherapie",
+   "parentOrganization": {
+    "@id": "#hauptpraxis"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Stadtweiherstraße 88",
+    "postalCode": "87700",
+    "addressLocality": "Memmingen",
+    "addressCountry": "DE"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Startseite",
+     "item": "../"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Termin anfragen",
+     "item": "termin/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="v2">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<aside class="draft" aria-label="Hinweis zum Beispielentwurf"><p><strong>Beispielentwurf von NiWa Solutions, Entwurf 2.</strong> Dies ist nicht die offizielle Website der Praxis Piller. Die offizielle Website ist www.praxis-piller.de.</p></aside>
+<header class="site-header">
+  <div class="bar wrap-wide">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Praxis Piller</span></a>
+    <div class="mobile-actions">
+      <a class="pill pill-tel" href="tel:+49833148989">Anrufen<span class="sr-only">: 08331 48989</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden>Menü</button>
+    </div>
+    <nav class="main-nav" id="hauptmenue" aria-label="Hauptmenü"><ul><li><a href="../physiotherapie/">Physiotherapie</a></li><li><a href="../ergotherapie/">Ergotherapie</a></li><li><a href="../therapiehof/">Therapiehof</a></li><li><a href="../ihr-besuch/">Ihr Besuch</a></li><li><a href="../anfahrt/">Anfahrt</a></li><li><a href="../kontakt/">Kontakt</a></li><li><a href="../leichte-sprache/">Leichte Sprache</a></li><li class="nav-only-menu"><a href="../termin/">Termin anfragen</a></li></ul></nav>
+    <div class="head-actions">
+      <a class="pill pill-primary" href="../termin/">Termin anfragen</a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<div class="page-hero"><div class="wrap">
+<nav class="breadcrumb" aria-label="Brotkrumen"><ol><li><a href="../">Startseite</a></li><li><span aria-current="page">Termin anfragen</span></li></ol></nav>
+<h1>Termin anfragen</h1>
+<p class="lead">Sie möchten einen Termin? Am schnellsten geht es am Telefon: <a class="tel" href="tel:+49833148989">08331 48989</a>. Oder Sie senden uns hier eine kurze Anfrage. Wir melden uns bei Ihnen. <span class="ph"><strong class="ph-label">Bitte festlegen:</strong> [[PLATZHALTER: Wie schnell antwortet die Praxis?]]</span></p>
+</div></div>
+<div class="wrap content">
+<div class="hinweis" role="note">
+<p><strong>Bitte schreiben Sie keine Beschwerden oder Gesundheitsdaten.</strong> Das besprechen wir persönlich.</p>
+<p>Das ist eine Anfrage, noch kein fester Termin.</p>
+</div>
+<p class="notfall"><strong>Bei Notfällen:</strong> Notruf <a href="tel:112">112</a>. Ärztlicher Bereitschaftsdienst: <a href="tel:116117">116117</a>.</p>
+<p class="demo-note"><strong>Hinweis zum Entwurf:</strong> Dieses Formular sendet nichts. Es zeigt nur, wie die Anfrage später aussehen kann. Eine Anbindung an die Praxissoftware ist später möglich. <span class="ph"><strong class="ph-label">Bitte festlegen:</strong> [[PLATZHALTER: Welche Praxissoftware nutzen Sie, und kann sie Online-Termine?]]</span></p>
+<noscript><p class="hinweis">Im Entwurf braucht das Formular JavaScript. Bitte rufen Sie an: 08331 48989.</p></noscript>
+<div id="fehler" class="fehler" role="alert" tabindex="-1" hidden></div>
+<form id="terminform" class="form" novalidate>
+<p class="small">Pflichtfelder sind mit „Pflicht“ markiert.</p>
+<div class="field">
+<label for="name">Ihr Name <span class="req">(Pflicht)</span></label>
+<input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+<p class="err" id="name-err" hidden></p>
+</div>
+<fieldset>
+<legend>Wie erreichen wir Sie? <span class="req">(mindestens eines: Pflicht)</span></legend>
+<div class="field"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="kontakt-err"></div>
+<div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="kontakt-err email-err"><p class="err" id="email-err" hidden></p></div>
+<p class="err" id="kontakt-err" hidden></p>
+</fieldset>
+<fieldset>
+<legend>Welcher Standort? <span class="req">(Pflicht)</span></legend>
+<div class="choice"><input type="radio" id="st1" name="standort" value="haupt"><label for="st1">Hauptpraxis, Lindentorstraße 22</label></div>
+<div class="choice"><input type="radio" id="st2" name="standort" value="hof"><label for="st2">Therapiehof, Stadtweiherstraße 88</label></div>
+<div class="choice"><input type="radio" id="st3" name="standort" value="egal" aria-describedby="standort-err"><label for="st3">Egal</label></div>
+<p class="err" id="standort-err" hidden></p>
+</fieldset>
+<fieldset>
+<legend>An welchen Tagen passt es Ihnen?</legend>
+<div class="choices-row">
+<div class="choice"><input type="checkbox" id="d1" name="tag" value="Mo"><label for="d1">Montag</label></div>
+<div class="choice"><input type="checkbox" id="d2" name="tag" value="Di"><label for="d2">Dienstag</label></div>
+<div class="choice"><input type="checkbox" id="d3" name="tag" value="Mi"><label for="d3">Mittwoch</label></div>
+<div class="choice"><input type="checkbox" id="d4" name="tag" value="Do"><label for="d4">Donnerstag</label></div>
+<div class="choice"><input type="checkbox" id="d5" name="tag" value="Fr"><label for="d5">Freitag</label></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Welche Tageszeit passt?</legend>
+<div class="choice"><input type="radio" id="z1" name="zeit" value="vormittag"><label for="z1">Vormittag</label></div>
+<div class="choice"><input type="radio" id="z2" name="zeit" value="nachmittag"><label for="z2">Nachmittag</label></div>
+<div class="choice"><input type="radio" id="z3" name="zeit" value="egal"><label for="z3">Egal</label></div>
+</fieldset>
+<div class="hp" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="choice"><input type="checkbox" id="ds" name="datenschutz" aria-describedby="ds-err"><label for="ds">Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Meine Angaben dürfen für die Antwort auf meine Anfrage genutzt werden. <span class="req">(Pflicht)</span></label></div>
+<p class="err" id="ds-err" hidden></p>
+<button class="btn btn-primary btn-big" type="submit">Anfrage absenden (Demo)</button>
+</form>
+<div id="status" class="status" role="status" tabindex="-1"></div>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap-wide foot-grid">
+    <section aria-labelledby="f-kontakt">
+      <h2 id="f-kontakt">Praxis Piller</h2>
+      <p><strong>Hauptpraxis</strong><br>Lindentorstraße 22<br>87700 Memmingen<br>im Postgebäude, Erdgeschoss, Haupteingang links</p>
+      <p><strong>Therapiehof (Ergotherapie)</strong><br>Stadtweiherstraße 88<br>87700 Memmingen</p>
+      <p>Telefon: <a class="tel" href="tel:+49833148989">08331 48989</a></p>
+    </section>
+    <nav aria-label="Leistungen und Praxis"><h2>Leistungen und Praxis</h2><ul><li><a href="../">Startseite</a></li><li><a href="../physiotherapie/">Physiotherapie</a></li><li><a href="../ergotherapie/">Ergotherapie</a></li><li><a href="../handtherapie/">Handtherapie</a></li><li><a href="../therapiehof/">Therapiehof</a></li><li><a href="../hausbesuch/">Hausbesuch</a></li><li><a href="../kurse/">Kurse und Massage</a></li><li><a href="../praxis-team/">Praxis und Team</a></li><li><a href="../karriere/">Karriere</a></li></ul></nav>
+    <nav aria-label="Service und Rechtliches"><h2>Service und Rechtliches</h2><ul><li><a href="../termin/">Termin anfragen</a></li><li><a href="../kontakt/">Kontakt</a></li><li><a href="../anfahrt/">Anfahrt</a></li><li><a href="../leichte-sprache/">Leichte Sprache</a></li><li><a href="../barrierefreiheit/">Barrierefreiheit</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../sitemap/">Sitemap</a></li></ul></nav>
+  </div>
+  <p class="wrap-wide draft-foot">Beispielentwurf 2 von NiWa Solutions, Stand 27.11.2026. Kein Versand von Formulardaten, keine Cookies, kein Tracking. Offizielle Website: www.praxis-piller.de.</p>
+</footer>
+</body>
+</html>
