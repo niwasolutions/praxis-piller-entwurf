@@ -2,7 +2,7 @@ const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
-const pages = ['', 'physiotherapie/', 'ergotherapie/', 'handtherapie/', 'therapiehof/', 'hausbesuch/', 'kurse/', 'ihr-besuch/', 'praxis-team/', 'anfahrt/', 'termin/', 'karriere/', 'kontakt/', 'leichte-sprache/', 'barrierefreiheit/', 'impressum/', 'datenschutz/', 'sitemap/'];
+const pages = process.env.PAGES !== undefined ? process.env.PAGES.split(',') : ['', 'physiotherapie/', 'ergotherapie/', 'handtherapie/', 'therapiehof/', 'hausbesuch/', 'kurse/', 'ihr-besuch/', 'praxis-team/', 'anfahrt/', 'termin/', 'karriere/', 'kontakt/', 'leichte-sprache/', 'barrierefreiheit/', 'impressum/', 'datenschutz/', 'sitemap/'];
 (async () => {
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--headless=new'] });
   let total = 0; const report = [];

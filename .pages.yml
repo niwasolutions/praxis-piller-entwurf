@@ -1,4 +1,5 @@
-# Redaktionsbereich (Pages CMS, https://app.pagescms.org) für Entwurf 2 der Praxis Piller.
+# Redaktionsbereich (Pages CMS, https://app.pagescms.org) für die Entwürfe der Praxis Piller (v2 bis v4).
+# In Texten für Entwurf 4 wird [[Text in doppelten eckigen Klammern]] als gelber Platzhalter angezeigt.
 # Nur Alltagsinhalte sind pflegbar. Design, Barrierefreiheit, Impressum und Datenschutz bleiben im Code.
 media:
   input: inhalte/bilder
@@ -204,6 +205,103 @@ content:
         label: Preis (optional)
         type: string
         description: "Zum Beispiel: 10er-Karte 120 Euro. Zuschuss der Krankenkasse nur nennen, wenn er sicher ist."
+      - name: aktiv
+        label: Anzeigen
+        type: boolean
+        default: true
+
+  - name: praxisangaben
+    label: Praxisangaben (Entwurf 4)
+    type: file
+    path: inhalte/praxisangaben.json
+    format: json
+    fields:
+      - name: email
+        label: E-Mail-Adresse der Praxis
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: gruendungsjahr
+        label: Gründungsjahr
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: anzahl_team
+        label: Anzahl Therapeutinnen und Therapeuten
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: abrechnung
+        label: Abrechnung (Versicherungsarten)
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: absagefrist
+        label: Absagefrist
+        type: string
+        default: ""
+        description: "Zum Beispiel: 24 Stunden vorher"
+      - name: ausfallgebuehr
+        label: Ausfallgebühr
+        type: string
+        default: ""
+        description: "Leer lassen, wenn es keine gibt. Sonst Höhe und Bedingung."
+      - name: hausbesuch_gebiet
+        label: Einzugsgebiet Hausbesuche
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: antwortzeit
+        label: Antwortzeit auf Terminanfragen
+        type: string
+        default: ""
+        description: "Zum Beispiel: innerhalb eines Werktags"
+      - name: zugang
+        label: Barrierefreier Zugang Hauptpraxis
+        type: string
+        default: ""
+        description: "Stufen, Türbreiten, WC, Parkplatz für Menschen mit Behinderung. Nur gesicherte Angaben."
+      - name: therapiehof_kontakt
+        label: Kontakt Therapiehof
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: therapiehof_hinweise
+        label: Hinweise Therapiehof (Kleidung, Allergien)
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: parken_therapiehof
+        label: Anfahrt und Parken Therapiehof
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+      - name: bewerbung_kontakt
+        label: Kontakt für Bewerbungen
+        type: string
+        default: ""
+        description: "Solange das Feld leer ist, zeigt Entwurf 4 einen gelben Platzhalter."
+
+  - name: fragen
+    label: Häufige Fragen (Entwurf 4)
+    type: file
+    path: inhalte/fragen.json
+    format: json
+    list: true
+    fields:
+      - name: frage
+        label: Frage
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: antwort
+        label: Antwort
+        type: text
+        required: true
+        options:
+          maxlength: 800
+        description: "Sachlich, in der Sie-Form. Heilmittelwerbegesetz: keine Heilversprechen. [[Text]] erscheint als gelber Platzhalter."
       - name: aktiv
         label: Anzeigen
         type: boolean

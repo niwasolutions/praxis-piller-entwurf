@@ -1,0 +1,27 @@
+[
+  {
+    "frage": "Brauche ich eine ärztliche Verordnung?",
+    "antwort": "Für Physiotherapie und Ergotherapie auf Kosten der Krankenkasse brauchen Sie eine Heilmittelverordnung Ihrer Ärztin oder Ihres Arztes. Kurse und Entspannungsmassagen können Sie ohne Verordnung buchen.",
+    "aktiv": true
+  },
+  {
+    "frage": "Was muss ich zuzahlen?",
+    "antwort": "Gesetzlich Versicherte zahlen in der Regel 10 Euro je Verordnung und 10 Prozent der Behandlungskosten. Kinder und Jugendliche unter 18 Jahren sind befreit, ebenso Menschen mit einem Befreiungsausweis ihrer Krankenkasse. Privat Versicherte erhalten eine Rechnung.",
+    "aktiv": true
+  },
+  {
+    "frage": "Wie sage ich einen Termin ab?",
+    "antwort": "Bitte rufen Sie uns so früh wie möglich an. [[Absagefrist und ob eine Ausfallgebühr gilt]]",
+    "aktiv": true
+  },
+  {
+    "frage": "Kommen Sie auch zu mir nach Hause?",
+    "antwort": "Ja, wenn Ihre Ärztin oder Ihr Arzt den Hausbesuch auf der Verordnung vermerkt hat. [[Einzugsgebiet der Hausbesuche]]",
+    "aktiv": true
+  },
+  {
+    "frage": "Ist die Praxis barrierefrei erreichbar?",
+    "antwort": "Die Hauptpraxis liegt im Erdgeschoss des Postgebäudes, Haupteingang links. [[Stufen, Türbreiten, WC und Parkplatz für Menschen mit Behinderung]]",
+    "aktiv": true
+  }
+]
