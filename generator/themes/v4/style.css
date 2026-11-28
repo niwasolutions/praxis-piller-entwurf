@@ -57,7 +57,7 @@ p{margin:0 0 1em;max-width:40em}
 .entwurf-hinweis p{margin-block:0;max-width:none}
 .kopf{background:var(--papier);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:40}
 .kopf-zeile{display:flex;align-items:center;gap:1.5rem;min-height:4.75rem;flex-wrap:wrap;padding-block:.6rem}
-.marke{display:block;flex:0 1 auto;margin-right:auto}
+.marke{display:flex;align-items:center;min-height:2.75rem;flex:0 1 auto;margin-right:auto}
 .marke img{width:clamp(13rem,40vw,16.5rem)}
 .hauptnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.15rem 1.5rem}
 .hauptnav a{color:var(--tinte);text-decoration:none;font-size:.97rem;font-weight:500;padding:.65rem 0;display:inline-block;border-bottom:2px solid transparent}
@@ -247,7 +247,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;max-width:32rem;mi
 input[aria-invalid=true]{border-color:#a3120a;border-width:2px}
 fieldset{border:0;margin:0 0 1.5rem;padding:0}
 .choice{display:flex;align-items:flex-start;gap:.6rem;margin:.4rem 0;min-height:2.75rem}
-.choice input{width:1.35rem;height:1.35rem;margin:.2rem 0 0;accent-color:var(--tinte);flex:none}
+.choice input{width:1.5rem;height:1.5rem;margin:.2rem 0 0;accent-color:var(--tinte);flex:none}
 .choice label{font-weight:400;padding-top:.05rem}
 .choices-row{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .req{font-weight:400;color:var(--tinte-2);font-size:.9em}

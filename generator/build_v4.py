@@ -252,7 +252,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#faf8f3">
-<title>{esc(title)} (Entwurf 4) | Praxis Piller Memmingen</title>
+<title>{esc(title)} | Praxis Piller (Entwurf 4)</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="preload" href="{pre}assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -774,10 +774,21 @@ seite("termin/", "Terminanfrage",
 
 
 # Rechtliches und Leichte Sprache aus Entwurf 1 (gleiche Inhalte, in diesem Rahmen) ----------------
+BESCHREIBUNG = {
+    "leichte-sprache/": "Die Praxis Piller in Memmingen in Leichter Sprache: was Physiotherapie und Ergotherapie sind, wo wir sind und wie Sie einen Termin bekommen.",
+    "impressum/": "Impressum der Praxis Piller, Krankengymnastik und Ergotherapie in Memmingen: Anbieter, Kontakt, Berufsbezeichnungen und Aufsichtsbehörde.",
+    "datenschutz/": "Datenschutzerklärung der Praxis Piller in Memmingen: welche Daten die Website verarbeitet, wofür, wie lange und welche Rechte Sie haben.",
+    "barrierefreiheit/": "Erklärung zur Barrierefreiheit der Website der Praxis Piller in Memmingen: Stand der Umsetzung, bekannte Einschränkungen und Kontakt für Rückmeldungen.",
+}
 def v1(path, h1=None):
     t, desc, h, body = B.pages[path]
     body = C.cms_v2(body, "../").replace('class="cta"', 'class="cta-alt"')
     body = re.sub(r'<aside class="cta-alt".*?</aside>', "", body, flags=re.S)
+    # Platzhalter aus Entwurf 1 in die Form von Entwurf 4 bringen
+    body = re.sub(r'<span class="ph"><strong class="ph-label">Bitte festlegen:</strong> \[\[PLATZHALTER: (.*?)\]\]</span>',
+                  lambda m: ph(m.group(1).rstrip(".")), body, flags=re.S)
+    assert "[[" not in body, path
+    desc = BESCHREIBUNG.get(path, desc)
     return t, desc, kopf(h1 or h, "", "", [(path, h1 or h)], "../") + f'<section class="abschnitt"><div class="wrap"><div class="fliesstext rechtstext">{body}</div></div></section>'
 
 
@@ -790,7 +801,7 @@ c = c.replace("am 27.11.2026 automatisch", f"am {STAND} automatisch").replace("S
 seite("barrierefreiheit/", t, desc, c, [("barrierefreiheit/", "Erklärung zur Barrierefreiheit")])
 
 sm = "".join(f'<li><a href="../{p}">{v[0]}</a></li>' for p, v in P.items() if p != "")
-seite("sitemap/", "Sitemap", "Alle Seiten des Website-Entwurfs 4 der Praxis Piller.",
+seite("sitemap/", "Sitemap", "Alle Seiten der Website der Praxis Piller in Memmingen im Überblick: Behandlung, Termin, Praxis, Kontakt und rechtliche Hinweise.",
       kopf("Sitemap", "", "", [("sitemap/", "Sitemap")], "../") + f'<section class="abschnitt"><div class="wrap"><ul class="sitemap"><li><a href="../">Startseite</a></li>{sm}</ul></div></section>',
       [("sitemap/", "Sitemap")])
 
