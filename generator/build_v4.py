@@ -325,7 +325,6 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
   <aside class="kurzinfo" aria-labelledby="kurzinfo-h">
     <h2 id="kurzinfo-h">Auf einen Blick</h2>
     <dl>
-      <div><dt>Telefon</dt><dd>{TEL}</dd></div>
       <div><dt>Öffnungszeiten</dt><dd>{zeiten_kurz()}</dd></div>
       <div><dt>Hauptpraxis</dt><dd>{addr(HP, ", ")}<br><span class="klein">{HP["zusatz"]}</span></dd></div>
       <div><dt>Abrechnung</dt><dd>{angabe("abrechnung", "Gesetzlich und privat Versicherte, Beihilfe, Berufsgenossenschaft, Selbstzahler: bitte bestätigen")}</dd></div>
