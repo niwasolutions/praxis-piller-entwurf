@@ -319,7 +319,7 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
   <div class="start-text">
     <p class="eyebrow">Krankengymnastik und Ergotherapie Piller · Memmingen</p>
     <h1 id="titel">Physiotherapie und Ergotherapie in Memmingen</h1>
-    <p class="lead">Wir behandeln Kinder, Erwachsene und ältere Menschen auf ärztliche Verordnung. In zehn Behandlungsräumen in der Innenstadt, auf unserem Therapiehof und bei Ihnen zu Hause.</p>
+    <p class="lead">Wir behandeln Kinder und Erwachsene auf ärztliche Verordnung. In zehn Behandlungsräumen in der Innenstadt, auf unserem Therapiehof und bei Ihnen zu Hause.</p>
     <div class="aktionen"><a class="btn btn-gelb" href="termin/">Termin anfragen</a><a class="btn btn-linie" href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></div>
   </div>
   <aside class="kurzinfo" aria-labelledby="kurzinfo-h">
@@ -503,7 +503,7 @@ seite("physiotherapie/", "Physiotherapie und Krankengymnastik in Memmingen",
 
 # Ergotherapie ----------------------------------------------------------------
 seite("ergotherapie/", "Ergotherapie in Memmingen",
-      "Ergotherapie in der Praxis Piller, Memmingen: für Kinder, Erwachsene und ältere Menschen, in der Praxis, auf dem Therapiehof und als Hausbesuch.",
+      "Ergotherapie in der Praxis Piller, Memmingen: für Kinder und Erwachsene, in der Praxis, auf dem Therapiehof und als Hausbesuch.",
       kopf("Ergotherapie",
            "Ergotherapie unterstützt Menschen darin, ihren Alltag möglichst selbstständig zu gestalten: in der Schule, im Beruf und zu Hause. Wir üben konkret das, was für Sie oder Ihr Kind gerade wichtig ist.",
            "Fachbereich", [("ergotherapie/", "Ergotherapie")], "../") + f"""
@@ -516,7 +516,7 @@ seite("ergotherapie/", "Ergotherapie in Memmingen",
   </div>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="erwachsene"><div class="wrap raster-2">
-  <div class="abschnitt-kopf"><h2 id="erwachsene">Erwachsene und ältere Menschen</h2></div>
+  <div class="abschnitt-kopf"><h2 id="erwachsene">Erwachsene</h2></div>
   <ul class="liste-linien">
     <li><h3>Nach Schlaganfall und bei neurologischen Erkrankungen</h3><p>Bei Parkinson, Multipler Sklerose oder Demenz üben wir Bewegungsabläufe, Gedächtnis und eine verlässliche Tagesstruktur.</p></li>
     <li><h3>Nach Unfällen und Operationen</h3><p>Alltagsbewegungen neu erlernen, Gelenke schützen, Hilfsmittel auswählen und erproben.</p></li>
