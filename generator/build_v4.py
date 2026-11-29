@@ -452,9 +452,9 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
 
 # Physiotherapie --------------------------------------------------------------
 THERAPIEFORMEN = [
-    ("Krankengymnastik", "Gezielte Übungen für Beweglichkeit, Kraft, Ausdauer und Haltung, abgestimmt auf Ihren Befund."),
+    ("Krankengymnastik (KG)", "Gezielte Übungen für Beweglichkeit, Kraft, Ausdauer und Haltung, abgestimmt auf Ihren Befund. So heißt die Physiotherapie auf den meisten ärztlichen Verordnungen."),
     ("Manuelle Therapie", "Untersuchung und Behandlung von Gelenken und Wirbelsäule mit den Händen, ergänzt durch aktive Übungen."),
-    ("Krankengymnastik am Gerät", "Training an Geräten unter Anleitung, um Muskulatur und Belastbarkeit planvoll aufzubauen."),
+    ("Krankengymnastik am Gerät (KGG)", "Training an Geräten unter Anleitung, um Muskulatur und Belastbarkeit planvoll aufzubauen."),
     ("Krankengymnastik nach Bobath", "Ein Behandlungskonzept für Menschen mit Erkrankungen des Nervensystems, etwa nach einem Schlaganfall."),
     ("PNF", "Propriozeptive Neuromuskuläre Fazilitation: Bewegungsabläufe werden mit gezielten Reizen angebahnt und geübt."),
     ("Krankengymnastik nach Brügger", "Ein Konzept, das Haltung und Bewegungsgewohnheiten im Alltag in den Mittelpunkt stellt."),
@@ -470,8 +470,8 @@ THERAPIEFORMEN = [
 
 seite("physiotherapie/", "Physiotherapie und Krankengymnastik in Memmingen",
       "Physiotherapie in der Praxis Piller, Memmingen: Krankengymnastik, Manuelle Therapie, Bobath, PNF, Gerätetraining und Hausbesuche.",
-      kopf("Physiotherapie und Krankengymnastik",
-           "Physiotherapie setzt dort an, wo Bewegung eingeschränkt ist oder Schmerzen den Alltag bestimmen. Wir untersuchen genau, erklären Ihnen den Befund und arbeiten mit Ihnen aktiv an Beweglichkeit, Kraft und Koordination.",
+      kopf("Physiotherapie",
+           "Physiotherapie setzt dort an, wo Bewegung eingeschränkt ist oder Schmerzen den Alltag bestimmen. Wir untersuchen genau, erklären Ihnen den Befund und arbeiten mit Ihnen aktiv an Beweglichkeit, Kraft und Koordination. Auf Ihrer Verordnung steht dafür meist Krankengymnastik, kurz KG.",
            "Fachbereich", [("physiotherapie/", "Physiotherapie")], "../") + f"""
 <section class="abschnitt" aria-labelledby="fuerwen-h"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="fuerwen-h">Für wen</h2><p>Wir behandeln Menschen jeden Alters auf ärztliche Verordnung oder auf Privatrezept.</p></div>
@@ -484,7 +484,7 @@ seite("physiotherapie/", "Physiotherapie und Krankengymnastik in Memmingen",
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="formen-h"><div class="wrap">
   <h2 id="formen-h">Therapieformen</h2>
-  <p class="einleitung">Welche Behandlung infrage kommt, ergibt sich aus Ihrer Verordnung und unserem Befund. Die folgenden Verfahren bieten wir an.</p>
+  <p class="einleitung">Krankengymnastik ist der Kern der Physiotherapie. Welche Behandlung infrage kommt, ergibt sich aus Ihrer Verordnung und unserem Befund. Die folgenden Verfahren bieten wir an.</p>
   <dl class="formen">{"".join(f"<div><dt>{n}</dt><dd>{t}</dd></div>" for n, t in THERAPIEFORMEN)}</dl>
   <p>{ph("Werden auch Klassische Massage, Manuelle Lymphdrainage und Sportmassage angeboten? Bisher nur in der Seitenbeschreibung der heutigen Website erwähnt.")}</p>
 </div></section>
