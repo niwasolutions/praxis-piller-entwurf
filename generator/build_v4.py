@@ -321,7 +321,6 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
       f"""<section class="start" aria-labelledby="titel">
 <div class="wrap start-raster">
   <div class="start-text">
-    <p class="eyebrow">Krankengymnastik und Ergotherapie Piller · Memmingen</p>
     <h1 id="titel">Physiotherapie und Ergotherapie in Memmingen</h1>
     <p class="lead">Wir behandeln Kinder und Erwachsene auf ärztliche Verordnung. In zehn Behandlungsräumen in der Innenstadt, auf unserem Therapiehof und bei Ihnen zu Hause.</p>
     <div class="aktionen"><a class="btn btn-gelb" href="termin/">Termin anfragen</a><a class="btn btn-linie" href="tel:{D["telefon_link"]}">Anrufen: {D["telefon_anzeige"]}</a></div>

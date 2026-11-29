@@ -84,9 +84,9 @@ p{margin:0 0 1em;max-width:40em}
 .hinweis-banner p{margin:0;padding:.75rem 0;max-width:none}
 
 /* Startseite */
-.start{padding-block:clamp(2.5rem,6vw,5.5rem) var(--abstand)}
+.start{padding-block:clamp(1.5rem,3vw,2.5rem) var(--abstand)}
 .start-raster{display:grid;gap:2.5rem}
-@media (min-width:60rem){.start-raster{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:4rem;align-items:end}}
+@media (min-width:60rem){.start-raster{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:4rem;align-items:start}}
 .start h1{max-width:13em}
 .kurzinfo{background:var(--weiss);border-top:6px solid var(--gelb);padding:1.6rem 1.6rem 1.2rem;border-radius:0 0 var(--radius) var(--radius);box-shadow:0 0 0 1px var(--linie)}
 .kurzinfo h2{font-family:var(--sans);font-size:.8125rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--tinte-2);margin-bottom:.9rem}
