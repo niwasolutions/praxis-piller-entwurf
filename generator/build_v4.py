@@ -99,7 +99,7 @@ def zeiten_kurz():
 
 FRAGEN_STANDARD = [
     {"frage": "Brauche ich eine ärztliche Verordnung?",
-     "antwort": "Für Physiotherapie und Ergotherapie auf Kosten der Krankenkasse brauchen Sie eine Heilmittelverordnung Ihrer Ärztin oder Ihres Arztes. Kurse und Entspannungsmassagen können Sie ohne Verordnung buchen."},
+     "antwort": "Für Physiotherapie und Ergotherapie brauchen Sie eine ärztliche Verordnung. Gesetzlich Versicherte erhalten sie als Kassenrezept, Privatversicherte und Selbstzahler als Privatrezept. Kurse und Entspannungsmassagen können Sie ohne Verordnung buchen."},
     {"frage": "Was muss ich zuzahlen?",
      "antwort": "Gesetzlich Versicherte zahlen in der Regel 10 Euro je Verordnung und 10 Prozent der Behandlungskosten. Kinder und Jugendliche unter 18 Jahren sind befreit, ebenso Menschen mit einem Befreiungsausweis ihrer Krankenkasse. Privat Versicherte erhalten eine Rechnung."},
     {"frage": "Wie sage ich einen Termin ab?",
