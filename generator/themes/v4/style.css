@@ -66,7 +66,7 @@ p{margin:0 0 1em;max-width:40em}
 .hauptnav .nur-menue{display:none}
 .kopf-aktionen{display:flex;align-items:center;gap:.9rem}
 .kopf-tel{color:var(--tinte);font-weight:650;text-decoration:none;white-space:nowrap;padding:.6rem 0}
-.menu-toggle{font:inherit;font-weight:650;min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--tinte);background:transparent;color:var(--tinte);border-radius:var(--radius);cursor:pointer}
+.menu-toggle{font:inherit;font-weight:650;min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--tinte);background:var(--gelb);color:var(--tinte);border-radius:var(--radius);cursor:pointer}
 @media (max-width:79.99rem){
   :root{--kopf-hoehe:3.5rem}
   .kopf-zeile{min-height:3.25rem;padding-block:.3rem;gap:.75rem}
@@ -77,6 +77,8 @@ p{margin:0 0 1em;max-width:40em}
   .hauptnav a{display:block;padding:.85rem 0;font-size:1.05rem}
   .hauptnav .nur-menue{display:block}
   .kopf-aktionen{display:none}
+  :root{--kopf-hoehe:4.25rem}
+  .marke img{width:min(14.5rem,calc(100vw - 9.5rem));height:auto}
 }
 
 .hinweis-banner{background:var(--gelb)}

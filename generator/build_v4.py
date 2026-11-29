@@ -242,7 +242,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
     nav = "".join(f'<li><a href="{L(p)}"{" aria-current=\"page\"" if path.startswith(p) else ""}>{n}</a></li>' for p, n in NAV)
     fa = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FOOT_A)
     fb = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FOOT_B)
-    logo = f'<img src="{pre}assets/logo-wortmarke-dunkel.png" alt="Krankengymnastik und Ergotherapie Piller, zur Startseite" width="674" height="27">'
+    logo = f'<picture><source media="(max-width: 79.99rem)" srcset="{pre}assets/logo-wortmarke-zweizeilig.png" width="359" height="63"><img src="{pre}assets/logo-wortmarke-dunkel.png" alt="Krankengymnastik und Ergotherapie Piller, zur Startseite" width="674" height="27"></picture>'
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -814,6 +814,7 @@ def main():
     (a / "fonts").mkdir(parents=True)
     shutil.copy(HERE / "style.css", a / "style.css")
     shutil.copy(HERE / "logo-wortmarke-dunkel.png", a / "logo-wortmarke-dunkel.png")
+    shutil.copy(HERE / "logo-wortmarke-zweizeilig.png", a / "logo-wortmarke-zweizeilig.png")
     shutil.copy(ROOT / "assets" / "favicon.svg", a / "favicon.svg")
     for f in (HERE / "fonts").iterdir():
         shutil.copy(f, a / "fonts" / f.name)
