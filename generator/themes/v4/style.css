@@ -9,7 +9,7 @@
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --breite:76rem; --rand:clamp(1.25rem,4vw,3rem); --abstand:clamp(3.5rem,7vw,6.5rem);
   --radius:4px;
-  --kopf-hoehe:4.75rem;
+  --kopf-hoehe:8.75rem;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--kopf-hoehe) + .75rem)}
@@ -56,9 +56,9 @@ p{margin:0 0 1em;max-width:40em}
 .entwurf-hinweis{background:var(--tinte);color:#f3f0e8;font-size:.82rem;line-height:1.45;padding:.45rem 0}
 .entwurf-hinweis p{margin-block:0;max-width:none}
 .kopf{background:var(--papier);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:40}
-.kopf-zeile{display:flex;align-items:center;gap:1.5rem;min-height:4.75rem;flex-wrap:wrap;padding-block:.6rem}
-.marke{display:flex;align-items:center;min-height:2.75rem;flex:0 1 auto;margin-right:auto}
-.marke img{width:clamp(13rem,40vw,16.5rem)}
+.kopf-zeile{display:flex;align-items:center;gap:1.5rem;min-height:0;flex-wrap:wrap;padding-block:.45rem}
+.marke{display:flex;align-items:center;min-height:0;flex:0 1 auto;margin-right:auto;min-width:0}
+.marke img{width:clamp(12.5rem,42vw,15.5rem);height:auto}
 .hauptnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.15rem 1.5rem}
 .hauptnav a{color:var(--tinte);text-decoration:none;font-size:.97rem;font-weight:500;padding:.65rem 0;display:inline-block;border-bottom:2px solid transparent}
 .hauptnav a:hover{border-bottom-color:var(--linie-stark)}
@@ -68,8 +68,8 @@ p{margin:0 0 1em;max-width:40em}
 .kopf-tel{color:var(--tinte);font-weight:650;text-decoration:none;white-space:nowrap;padding:.6rem 0}
 .menu-toggle{font:inherit;font-weight:650;min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--tinte);background:transparent;color:var(--tinte);border-radius:var(--radius);cursor:pointer}
 @media (max-width:79.99rem){
-  :root{--kopf-hoehe:3.5rem}
-  .kopf-zeile{min-height:3.25rem;padding-block:.3rem;gap:.75rem}
+  :root{--kopf-hoehe:8.75rem}
+  .kopf-zeile{min-height:0;padding-block:.35rem;gap:.75rem}
   .js .hauptnav{order:3;flex-basis:100%}
   .js .hauptnav.collapsed{display:none}
   .hauptnav ul{flex-direction:column;gap:0;padding:.25rem 0 1rem}
@@ -77,8 +77,7 @@ p{margin:0 0 1em;max-width:40em}
   .hauptnav a{display:block;padding:.85rem 0;font-size:1.05rem}
   .hauptnav .nur-menue{display:block}
   .kopf-aktionen{display:none}
-  :root{--kopf-hoehe:4.25rem}
-  .marke img{width:min(14.5rem,calc(100vw - 9.5rem));height:auto}
+  .marke img{width:min(15.5rem,calc(100vw - 8.75rem));height:auto}
 }
 
 .hinweis-banner{background:var(--gelb)}
@@ -286,7 +285,7 @@ fieldset{border:0;margin:0 0 1.5rem;padding:0}
 @media print{.kopf{position:static}.kopf-aktionen,.entwurf-hinweis,.abschluss,.skip{display:none}body{background:#fff}}
 @media (min-width:80rem){.kopf-zeile{flex-wrap:nowrap}.hauptnav ul{flex-wrap:nowrap}.hauptnav a{white-space:nowrap}}
 .kopf-aktionen .btn{white-space:nowrap}
-@media (min-width:80rem){.marke{flex-shrink:0}.marke img{width:14.5rem}.kopf-zeile{gap:1.25rem}.hauptnav ul{gap:.15rem 1.05rem}.hauptnav a{font-size:.95rem}}
+@media (min-width:80rem){.marke{flex-shrink:0}.marke img{width:15.5rem}.kopf-zeile{gap:1.25rem}.hauptnav ul{gap:.15rem 1.05rem}.hauptnav a{font-size:.95rem}}
 @media (max-width:40rem){
   table.kosten,table.kosten tbody,table.kosten tr,table.kosten th,table.kosten td,table.kurse,table.kurse tbody,table.kurse tr,table.kurse th,table.kurse td{display:block;width:auto;min-width:0}
   table.kosten thead,table.kurse thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

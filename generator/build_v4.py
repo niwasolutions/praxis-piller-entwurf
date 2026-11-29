@@ -242,7 +242,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
     nav = "".join(f'<li><a href="{L(p)}"{" aria-current=\"page\"" if path.startswith(p) else ""}>{n}</a></li>' for p, n in NAV)
     fa = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FOOT_A)
     fb = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FOOT_B)
-    logo = f'<picture><source media="(max-width: 79.99rem)" srcset="{pre}assets/logo-wortmarke-zweizeilig.png" width="359" height="63"><img src="{pre}assets/logo-wortmarke-dunkel.png" alt="Krankengymnastik und Ergotherapie Piller, zur Startseite" width="674" height="27"></picture>'
+    logo = f'<img src="{pre}assets/logo-farbe.svg" width="1576" height="790" alt="Krankengymnastik und Ergotherapie Piller, zur Startseite">'
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -258,6 +258,10 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <link rel="preload" href="{pre}assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/style.css">
 <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{pre}assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
+<meta property="og:image" content="{ABS}assets/og-image.png">
+<meta property="og:image:alt" content="Krankengymnastik und Ergotherapie Piller">
 <script src="{pre}assets/site.js" defer></script>
 <script type="application/ld+json">
 {schema_graph(extra_schema, crumbs)}
@@ -813,9 +817,12 @@ def main():
     a = OUT / "assets"
     (a / "fonts").mkdir(parents=True)
     shutil.copy(HERE / "style.css", a / "style.css")
-    shutil.copy(HERE / "logo-wortmarke-dunkel.png", a / "logo-wortmarke-dunkel.png")
-    shutil.copy(HERE / "logo-wortmarke-zweizeilig.png", a / "logo-wortmarke-zweizeilig.png")
-    shutil.copy(ROOT / "assets" / "favicon.svg", a / "favicon.svg")
+    shutil.copy(HERE / "logo-farbe.svg", a / "logo-farbe.svg")
+    shutil.copy(HERE / "favicon.svg", a / "favicon.svg")
+    shutil.copy(HERE / "favicon.ico", a / "favicon.ico")
+    shutil.copy(HERE / "favicon-32.png", a / "favicon-32.png")
+    shutil.copy(HERE / "apple-touch-icon.png", a / "apple-touch-icon.png")
+    shutil.copy(HERE / "og-image.png", a / "og-image.png")
     for f in (HERE / "fonts").iterdir():
         shutil.copy(f, a / "fonts" / f.name)
     js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
