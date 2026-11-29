@@ -1,7 +1,7 @@
 [
   {
     "frage": "Brauche ich eine ärztliche Verordnung?",
-    "antwort": "Für Physiotherapie und Ergotherapie auf Kosten der Krankenkasse brauchen Sie eine Heilmittelverordnung Ihrer Ärztin oder Ihres Arztes. Kurse und Entspannungsmassagen können Sie ohne Verordnung buchen.",
+    "antwort": "Für Physiotherapie und Ergotherapie brauchen Sie eine ärztliche Verordnung. Gesetzlich Versicherte erhalten sie als Kassenrezept, Privatversicherte als Privatrezept. Den Yoga-Kurs können Sie ohne Verordnung buchen.",
     "aktiv": true
   },
   {
@@ -11,17 +11,17 @@
   },
   {
     "frage": "Wie sage ich einen Termin ab?",
-    "antwort": "Bitte rufen Sie uns so früh wie möglich an. [[Absagefrist und ob eine Ausfallgebühr gilt]]",
+    "antwort": "Bitte rufen Sie uns bis 24 Stunden vorher an.",
     "aktiv": true
   },
   {
     "frage": "Kommen Sie auch zu mir nach Hause?",
-    "antwort": "Ja, wenn Ihre Ärztin oder Ihr Arzt den Hausbesuch auf der Verordnung vermerkt hat. [[Einzugsgebiet der Hausbesuche]]",
+    "antwort": "Ja, wenn Ihre Ärztin oder Ihr Arzt den Hausbesuch auf der Verordnung vermerkt hat. Hausbesuche sind im Umkreis von 5 bis 10 km um Memmingen möglich, nur auf Anfrage. Derzeit ist die Kapazität begrenzt.",
     "aktiv": true
   },
   {
     "frage": "Ist die Praxis barrierefrei erreichbar?",
-    "antwort": "Die Hauptpraxis liegt im Erdgeschoss des Postgebäudes, Haupteingang links. [[Stufen, Türbreiten, WC und Parkplatz für Menschen mit Behinderung]]",
+    "antwort": "Die Hauptpraxis liegt ebenerdig im Erdgeschoss des Postgebäudes, Haupteingang links. Der Eingang ist ohne Stufen, die Türen sind mindestens 90 cm breit, es gibt ein barrierefreies WC. Am Therapiehof gibt es einen Zugang ohne Stufen, ein barrierefreies WC und Parkplätze direkt am Hof.",
     "aktiv": true
   }
 ]

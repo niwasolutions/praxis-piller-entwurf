@@ -18,7 +18,10 @@ D = B.D
 HP, TH = B.H, B.T
 BASE = os.environ.get("BASE", "/praxis-piller-entwurf/v4/")
 ABS = "https://niwasolutions.github.io" + BASE
-STAND = "28.11.2026"
+STAND = "29.11.2026"
+NAME = "Praxis Piller, Physio- & Ergotherapie"
+HOF_TEL_ANZEIGE = "0176 61062084"
+HOF_TEL_LINK = "+4917661062084"
 PH = []
 
 
@@ -49,6 +52,7 @@ def angabe(key, platzhalter):
 
 
 TEL = f'<a class="tel" href="tel:{D["telefon_link"]}">{D["telefon_anzeige"]}</a>'
+HOF_TEL = f'<a class="tel" href="tel:{HOF_TEL_LINK}">{HOF_TEL_ANZEIGE}</a>'
 EMAIL_V = str(ANG.get("email") or "").strip()
 
 
@@ -94,20 +98,24 @@ def zeiten_kurz():
     zeilen = [z for z in d.get("zeilen") or [] if str(z.get("tage", "")).strip()]
     if not zeilen:
         return ph("Öffnungszeiten")
-    return "<br>".join(f'{esc(z.get("tage"))}: {esc(z.get("zeiten"))}' for z in zeilen)
+    text = "<br>".join(f'{esc(z.get("tage"))}: {esc(z.get("zeiten"))}' for z in zeilen)
+    zus = str(d.get("zusatz") or "").strip()
+    if zus:
+        text += f'<br><span class="klein">{esc(zus)}</span>'
+    return text
 
 
 FRAGEN_STANDARD = [
     {"frage": "Brauche ich eine ärztliche Verordnung?",
-     "antwort": "Für Physiotherapie und Ergotherapie brauchen Sie eine ärztliche Verordnung. Gesetzlich Versicherte erhalten sie als Kassenrezept, Privatversicherte und Selbstzahler als Privatrezept. Kurse und Entspannungsmassagen können Sie ohne Verordnung buchen."},
+     "antwort": "Für Physiotherapie und Ergotherapie brauchen Sie eine ärztliche Verordnung. Gesetzlich Versicherte erhalten sie als Kassenrezept, Privatversicherte als Privatrezept. Den Yoga-Kurs können Sie ohne Verordnung buchen."},
     {"frage": "Was muss ich zuzahlen?",
      "antwort": "Gesetzlich Versicherte zahlen in der Regel 10 Euro je Verordnung und 10 Prozent der Behandlungskosten. Kinder und Jugendliche unter 18 Jahren sind befreit, ebenso Menschen mit einem Befreiungsausweis ihrer Krankenkasse. Privat Versicherte erhalten eine Rechnung."},
     {"frage": "Wie sage ich einen Termin ab?",
-     "antwort": "Bitte rufen Sie uns so früh wie möglich an. [[Absagefrist und ob eine Ausfallgebühr gilt]]"},
+     "antwort": "Bitte rufen Sie uns bis 24 Stunden vorher an."},
     {"frage": "Kommen Sie auch zu mir nach Hause?",
-     "antwort": "Ja, wenn Ihre Ärztin oder Ihr Arzt den Hausbesuch auf der Verordnung vermerkt hat. [[Einzugsgebiet der Hausbesuche]]"},
+     "antwort": "Ja, wenn Ihre Ärztin oder Ihr Arzt den Hausbesuch auf der Verordnung vermerkt hat. Hausbesuche sind im Umkreis von 5 bis 10 km um Memmingen möglich, nur auf Anfrage. Derzeit ist die Kapazität begrenzt."},
     {"frage": "Ist die Praxis barrierefrei erreichbar?",
-     "antwort": "Die Hauptpraxis liegt im Erdgeschoss des Postgebäudes, Haupteingang links. [[Stufen, Türbreiten, WC und Parkplatz für Menschen mit Behinderung]]"},
+     "antwort": "Die Hauptpraxis liegt ebenerdig im Erdgeschoss des Postgebäudes, Haupteingang links. Der Eingang ist ohne Stufen, die Türen sind mindestens 90 cm breit, es gibt ein barrierefreies WC. Am Therapiehof gibt es einen Zugang ohne Stufen, ein barrierefreies WC und Parkplätze direkt am Hof."},
 ]
 
 
@@ -206,16 +214,20 @@ def kopf(h1, lead="", eyebrow="", crumbs=None, pre="./"):
 
 def schema_graph(extra=None, crumbs=None):
     g = [
-        {"@type": "Physiotherapy", "@id": ABS + "#hauptpraxis", "name": "Krankengymnastik und Ergotherapie Piller",
+        {"@type": "Physiotherapy", "@id": ABS + "#hauptpraxis", "name": NAME,
          "alternateName": "Praxis Piller", "url": ABS, "telephone": D["telefon_schema"],
+         **({"email": EMAIL_V} if EMAIL_V else {}),
          "address": {"@type": "PostalAddress", "streetAddress": HP["strasse"], "postalCode": HP["plz"],
                      "addressLocality": HP["ort"], "addressRegion": "Bayern", "addressCountry": "DE"},
          "areaServed": {"@type": "City", "name": "Memmingen"},
+         "openingHours": ["Mo-Th 08:00-17:00", "Fr 08:00-12:00"],
          "medicalSpecialty": ["https://schema.org/Physiotherapy"],
          "availableService": [{"@type": "MedicalTherapy", "name": n} for n in
-                              ["Krankengymnastik", "Manuelle Therapie", "Krankengymnastik am Gerät", "Ergotherapie", "Handtherapie", "Hausbesuch"]]},
+                              ["Krankengymnastik", "Manuelle Therapie", "Krankengymnastik am Gerät",
+                               "Klassische Massage", "Manuelle Lymphdrainage", "Wärmetherapie", "Kältetherapie",
+                               "Ergotherapie", "Handtherapie", "Hausbesuch"]]},
         {"@type": "MedicalBusiness", "@id": ABS + "#therapiehof", "name": "Therapiehof Praxis Piller (Ergotherapie)",
-         "parentOrganization": {"@id": ABS + "#hauptpraxis"}, "telephone": D["telefon_schema"],
+         "parentOrganization": {"@id": ABS + "#hauptpraxis"}, "telephone": "+49 176 61062084",
          "address": {"@type": "PostalAddress", "streetAddress": TH["strasse"], "postalCode": TH["plz"],
                      "addressLocality": TH["ort"], "addressRegion": "Bayern", "addressCountry": "DE"}},
         {"@type": "WebSite", "@id": ABS + "#website", "url": ABS, "name": "Praxis Piller (Entwurf 4)", "inLanguage": "de-DE"},
@@ -242,7 +254,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
     nav = "".join(f'<li><a href="{L(p)}"{" aria-current=\"page\"" if path.startswith(p) else ""}>{n}</a></li>' for p, n in NAV)
     fa = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FOOT_A)
     fb = "".join(f'<li><a href="{L(p)}">{n}</a></li>' for p, n in FOOT_B)
-    logo = f'<img src="{pre}assets/logo-farbe.svg" width="1576" height="790" alt="Krankengymnastik und Ergotherapie Piller, zur Startseite">'
+    logo = f'<img src="{pre}assets/logo-farbe.svg" width="1576" height="790" alt="{esc(NAME)}, zur Startseite">'
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -261,7 +273,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
 <link rel="icon" href="{pre}assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
 <meta property="og:image" content="{ABS}assets/og-image.png">
-<meta property="og:image:alt" content="Krankengymnastik und Ergotherapie Piller">
+<meta property="og:image:alt" content="{esc(NAME)}">
 <script src="{pre}assets/site.js" defer></script>
 <script type="application/ld+json">
 {schema_graph(extra_schema, crumbs)}
@@ -288,7 +300,7 @@ def rahmen(path, title, desc, content, crumbs=None, extra_schema=None):
   <div class="wrap fuss-raster">
     <section class="fuss-praxis" aria-labelledby="fuss-h">
       <h2 id="fuss-h" class="sr-only">Praxis Piller</h2>
-      <p class="fuss-name">Krankengymnastik und Ergotherapie Piller</p>
+      <p class="fuss-name">{esc(NAME)}</p>
       <p><strong>Hauptpraxis</strong><br>{addr(HP)}<br>{HP["zusatz"]}</p>
       <p><strong>Therapiehof</strong><br>{addr(TH)}</p>
       <p>Telefon {TEL}<br>E-Mail {email()}</p>
@@ -348,7 +360,7 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
     <li><a href="ergotherapie/#kinder"><span class="nr" aria-hidden="true">03</span><span class="a-t">Kinder in ihrer Entwicklung</span><span class="a-b">Ergotherapie für Motorik, Wahrnehmung und Konzentration, mit regelmäßiger Rückmeldung an die Eltern.</span></a></li>
     <li><a href="ergotherapie/#erwachsene"><span class="nr" aria-hidden="true">04</span><span class="a-t">Neurologische Erkrankungen</span><span class="a-b">Nach einem Schlaganfall, bei Parkinson oder Multipler Sklerose: Physiotherapie und Ergotherapie unter einem Dach.</span></a></li>
     <li><a href="handtherapie/"><span class="nr" aria-hidden="true">05</span><span class="a-t">Hand und Arm</span><span class="a-b">Handtherapie nach Operationen, nach Verletzungen und bei rheumatischen Erkrankungen.</span></a></li>
-    <li><a href="ihr-termin/#hausbesuch"><span class="nr" aria-hidden="true">06</span><span class="a-t">Wenn der Weg in die Praxis nicht möglich ist</span><span class="a-b">Hausbesuche in Memmingen und Umgebung, wenn Ihre Verordnung sie vorsieht.</span></a></li>
+    <li><a href="ihr-termin/#hausbesuch"><span class="nr" aria-hidden="true">06</span><span class="a-t">Wenn der Weg in die Praxis nicht möglich ist</span><span class="a-b">Hausbesuche im Umkreis von 5 bis 10 km, nur auf Anfrage und wenn Ihre Verordnung sie vorsieht. Derzeit ist die Kapazität begrenzt.</span></a></li>
   </ol>
 </div>
 </section>
@@ -382,7 +394,7 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
   <ol class="schritte">
     <li><h3>Verordnung erhalten</h3><p>Ihre Ärztin oder Ihr Arzt stellt eine Heilmittelverordnung aus. Die Behandlung sollte in der Regel innerhalb von 28 Tagen nach dem Ausstellungsdatum beginnen.</p></li>
     <li><h3>Termin vereinbaren</h3><p>Rufen Sie uns an oder senden Sie eine <a href="termin/">Terminanfrage</a>. Wir stimmen die Termine gemeinsam mit Ihnen ab.</p></li>
-    <li><h3>Zum ersten Termin kommen</h3><p>Bringen Sie die Verordnung, Ihre Versichertenkarte und vorhandene Befunde mit. Bequeme Kleidung erleichtert die Untersuchung.</p></li>
+    <li><h3>Zum ersten Termin kommen</h3><p>Bringen Sie die Verordnung, Ihre Versichertenkarte, vorhandene Befunde und ein Handtuch mit. Bequeme Kleidung erleichtert die Untersuchung.</p></li>
     <li><h3>Gemeinsam Ziele festlegen</h3><p>Nach Gespräch und Untersuchung planen wir die Behandlung mit Ihnen und zeigen Ihnen Übungen für zu Hause.</p></li>
   </ol>
 </div>
@@ -413,6 +425,7 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
     <div><dt>Behandlungsräume</dt><dd>10</dd></div>
     <div><dt>Standorte in Memmingen</dt><dd>2</dd></div>
     <div><dt>Therapeutinnen und Therapeuten</dt><dd>{esc(team_n) if team_n else ph("Anzahl")}</dd></div>
+    <div><dt>Beschäftigte insgesamt</dt><dd>19</dd></div>
   </dl>
 </div>
 </section>
@@ -433,7 +446,7 @@ seite("", "Physiotherapie und Ergotherapie in Memmingen",
 <div class="wrap raster-2">
   <div>
     <h2 id="karriere-h">Wir suchen Kolleginnen und Kollegen</h2>
-    <p>Für Physiotherapie, Ergotherapie und Lymphtherapie, in Voll- oder Teilzeit. Berufseinsteigerinnen und Berufseinsteiger sind willkommen.</p>
+    <p>Für Physiotherapie und Ergotherapie, in Voll- oder Teilzeit. Berufseinsteigerinnen und Berufseinsteiger sind willkommen.</p>
     <p class="mehr"><a href="karriere/">Arbeiten bei der Praxis Piller</a></p>
   </div>
   {stellen_kurz("./")}
@@ -461,14 +474,17 @@ THERAPIEFORMEN = [
     ("Krankengymnastik nach Bobath", "Ein Behandlungskonzept für Menschen mit Erkrankungen des Nervensystems, etwa nach einem Schlaganfall."),
     ("PNF", "Propriozeptive Neuromuskuläre Fazilitation: Bewegungsabläufe werden mit gezielten Reizen angebahnt und geübt."),
     ("Krankengymnastik nach Brügger", "Ein Konzept, das Haltung und Bewegungsgewohnheiten im Alltag in den Mittelpunkt stellt."),
-    ("Skoliosebehandlung nach Schroth", "Übungen bei seitlicher Verkrümmung der Wirbelsäule. " + ph("Schreibweise bestätigen: heute „Lennart-Schroth“, fachlich üblich „Lehnert-Schroth“.")),
-    ("Beckenbodentherapie", "Wahrnehmung und Training der Beckenbodenmuskulatur. " + ph("Konzept bestätigen: heute „Tanzbergkonzept“, vermutlich Tanzberger-Konzept.")),
+    ("Skoliosebehandlung nach Lehnert-Schroth", "Übungen bei seitlicher Verkrümmung der Wirbelsäule nach dem Konzept Lehnert-Schroth."),
+    ("Beckenbodentherapie nach dem Tanzberger-Konzept", "Wahrnehmung und Training der Beckenbodenmuskulatur nach dem Tanzberger-Konzept."),
     ("Atemtherapie", "Übungen für eine bewusste, ruhige und wirksame Atmung."),
     ("Triggerpunktbehandlung", "Behandlung von tastbar verhärteten Stellen in der Muskulatur."),
     ("Schlingentisch und Traktion", "Übungen mit Entlastung in Schlingen sowie dosierter Zug an Gelenken."),
     ("Kinesiologisches Tapen", "Elastische Bänder auf der Haut, die eine Behandlung ergänzen können."),
     ("Vibrationstraining", "Training auf einer vibrierenden Platte (Galileo)."),
     ("Schröpfen", "Eine Massageform mit kleinen Saugglocken auf der Haut."),
+    ("Klassische Massage", "Massage als therapeutische Leistung, abgestimmt auf Ihren Befund und Ihre Verordnung."),
+    ("Manuelle Lymphdrainage", "Sanfte Behandlung des Lymphsystems, wenn sie ärztlich verordnet ist."),
+    ("Wärmetherapie und Kältetherapie", "Zur Ergänzung der Behandlung, zum Beispiel mit der Heißen Rolle oder mit Eis."),
 ]
 
 seite("physiotherapie/", "Physiotherapie und Krankengymnastik in Memmingen",
@@ -482,14 +498,13 @@ seite("physiotherapie/", "Physiotherapie und Krankengymnastik in Memmingen",
     <li><h3>Nach Operationen und Unfällen</h3><p>Etwa nach einem Gelenkersatz an Knie oder Hüfte, nach Eingriffen an der Schulter oder nach Knochenbrüchen. Wir richten uns nach den Vorgaben der Klinik und steigern die Belastung schrittweise.</p></li>
     <li><h3>Bei Beschwerden an Rücken, Nacken und Gelenken</h3><p>Wir suchen mit Ihnen nach den Ursachen im Bewegungsverhalten und erarbeiten Übungen, die Sie selbstständig fortführen können.</p></li>
     <li><h3>Bei neurologischen Erkrankungen</h3><p>Nach einem Schlaganfall, bei Parkinson oder Multipler Sklerose üben wir Gleichgewicht, Gehen und Alltagsbewegungen.</p></li>
-    <li><h3>Im höheren Lebensalter</h3><p>Kraft und Gleichgewicht trainieren, um sicher zu gehen und Stürzen vorzubeugen.</p></li>
+    <li><h3>Kraft und Gleichgewicht</h3><p>Kraft und Gleichgewicht trainieren, um sicherer zu gehen und Stürzen vorzubeugen.</p></li>
   </ul>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="formen-h"><div class="wrap">
   <h2 id="formen-h">Therapieformen</h2>
   <p class="einleitung">Krankengymnastik ist der Kern der Physiotherapie. Welche Behandlung infrage kommt, ergibt sich aus Ihrer Verordnung und unserem Befund. Die folgenden Verfahren bieten wir an.</p>
   <dl class="formen">{"".join(f"<div><dt>{n}</dt><dd>{t}</dd></div>" for n, t in THERAPIEFORMEN)}</dl>
-  <p>{ph("Werden auch Klassische Massage, Manuelle Lymphdrainage und Sportmassage angeboten? Bisher nur in der Seitenbeschreibung der heutigen Website erwähnt.")}</p>
 </div></section>
 <section class="abschnitt" aria-labelledby="bereiche2-h"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="bereiche2-h">Fachgebiete</h2></div>
@@ -498,8 +513,8 @@ seite("physiotherapie/", "Physiotherapie und Krankengymnastik in Memmingen",
 <section class="abschnitt abschnitt-hell" aria-labelledby="ergaenzend-h"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="ergaenzend-h">Ergänzend</h2></div>
   <ul class="liste-linien">
-    <li><h3><a href="{{PRE}}kurse/">Kurse</a></h3><p>Rückenschule, Beckenbodengymnastik, Osteoporose- und Fitnessgymnastik sowie Yoga in kleinen Gruppen.</p></li>
-    <li><h3><a href="{{PRE}}ihr-termin/#hausbesuch">Hausbesuch</a></h3><p>Wenn Ihre Verordnung einen Hausbesuch vorsieht, kommen wir zu Ihnen.</p></li>
+    <li><h3><a href="{{PRE}}kurse/">Kurse</a></h3><p>Zurzeit bieten wir Yoga als Gruppenkurs an. Termine und Preise nennen wir Ihnen gern am Telefon.</p></li>
+    <li><h3><a href="{{PRE}}ihr-termin/#hausbesuch">Hausbesuch</a></h3><p>Wenn Ihre Verordnung einen Hausbesuch vorsieht, kommen wir im Umkreis von 5 bis 10 km zu Ihnen, nur auf Anfrage. Derzeit ist die Kapazität begrenzt.</p></li>
   </ul>
 </div></section>
 {cta("../")}""", [("physiotherapie/", "Physiotherapie")])
@@ -515,7 +530,6 @@ seite("ergotherapie/", "Ergotherapie in Memmingen",
   <div class="fliesstext">
     <p>Manche Kinder brauchen mehr Zeit, um sich anzuziehen, einen Stift sicher zu führen oder sich in der Schule zu konzentrieren. In der Ergotherapie arbeiten wir spielerisch und zugleich zielgerichtet an Fein- und Grobmotorik, Wahrnehmung, Gleichgewicht und Ausdauer.</p>
     <p>Eltern sind dabei wichtige Partner: Wir besprechen regelmäßig, was Ihr Kind gelernt hat und wie Sie es im Alltag unterstützen können. Auf Wunsch stimmen wir uns mit Kindergarten oder Schule ab.</p>
-    <p>Zusätzlich bieten wir das Marburger Konzentrationstraining als Gruppenkurs an. Mehr unter <a href="../kurse/">Kurse</a>.</p>
   </div>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="erwachsene"><div class="wrap raster-2">
@@ -523,7 +537,7 @@ seite("ergotherapie/", "Ergotherapie in Memmingen",
   <ul class="liste-linien">
     <li><h3>Nach Schlaganfall und bei neurologischen Erkrankungen</h3><p>Bei Parkinson, Multipler Sklerose oder Demenz üben wir Bewegungsabläufe, Gedächtnis und eine verlässliche Tagesstruktur.</p></li>
     <li><h3>Nach Unfällen und Operationen</h3><p>Alltagsbewegungen neu erlernen, Gelenke schützen, Hilfsmittel auswählen und erproben.</p></li>
-    <li><h3>Im Alter selbstständig bleiben</h3><p>Wir prüfen mit Ihnen, was zu Hause Sicherheit gibt, und trainieren die Tätigkeiten, die Ihnen wichtig sind.</p></li>
+    <li><h3>Selbstständig bleiben im Alltag</h3><p>Wir prüfen mit Ihnen, was zu Hause Sicherheit gibt, und trainieren die Tätigkeiten, die Ihnen wichtig sind.</p></li>
   </ul>
 </div></section>
 <section class="abschnitt" aria-labelledby="formen-e"><div class="wrap">
@@ -553,7 +567,7 @@ seite("handtherapie/", "Handtherapie in Memmingen",
            "Für fast jede Tätigkeit im Alltag brauchen wir unsere Hände. Nach einer Operation oder Verletzung kommt es darauf an, Beweglichkeit, Kraft und Gefühl planvoll und in enger Abstimmung mit der behandelnden Klinik zurückzugewinnen.",
            "Ergotherapie", [("ergotherapie/", "Ergotherapie"), ("handtherapie/", "Handtherapie")], "../") + f"""
 <section class="abschnitt" aria-labelledby="anlass-h"><div class="wrap raster-2">
-  <div class="abschnitt-kopf"><h2 id="anlass-h">Anlässe</h2><p>{ph("Wer bei Ihnen Handtherapie durchführt und mit welcher Weiterbildung")}</p></div>
+  <div class="abschnitt-kopf"><h2 id="anlass-h">Anlässe</h2><p>Die Handtherapie führen bei uns hauptsächlich Ergotherapeutinnen und Ergotherapeuten durch.</p></div>
   <p class="spalten">nach Operationen an der Hand · Verletzungen von Sehnen, Bändern und Nerven · Morbus Sudeck (CRPS) · Arthrose · chronische Polyarthritis · nach Amputationen · Narben, die die Bewegung einschränken</p>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="mittel-h"><div class="wrap">
@@ -563,7 +577,7 @@ seite("handtherapie/", "Handtherapie in Memmingen",
     <div><dt>Kräftigung und Stabilisation</dt><dd>Übungen für Griffkraft und Feinmotorik.</dd></div>
     <div><dt>Narbenbehandlung</dt><dd>Damit Haut und Gewebe beweglich bleiben.</dd></div>
     <div><dt>Sensibilitätstraining</dt><dd>Training des Tastsinns nach Nervenverletzungen.</dd></div>
-    <div><dt>Wärme und Kälte</dt><dd>Heiße Rolle, Paraffinbad und Kryotherapie zur Vorbereitung der Übungen.</dd></div>
+    <div><dt>Wärme und Kälte</dt><dd>Wärmetherapie und Kältetherapie zur Vorbereitung der Übungen, zum Beispiel mit der Heißen Rolle oder mit Eis.</dd></div>
     <div><dt>Schienen und Tape</dt><dd>Zur Entlastung und Führung, abgestimmt mit der behandelnden Ärztin oder dem Arzt.</dd></div>
     <div><dt>Gelenkschutz im Alltag</dt><dd>Wie Sie Hände bei Arthrose und Rheuma entlasten.</dd></div>
     <div><dt>Stumpfabhärtung und Prothesentraining</dt><dd>Nach Amputationen an Hand oder Arm.</dd></div>
@@ -588,7 +602,7 @@ seite("therapiehof/", "Therapiehof: Ergotherapie mit Tieren in Memmingen",
 <section class="abschnitt abschnitt-hell" aria-labelledby="wissen-h"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="wissen-h">Gut zu wissen</h2></div>
   <ul class="liste-linien">
-    <li><h3>Termine</h3><p>{angabe("therapiehof_kontakt", "eigene Telefonnummer und Zeiten am Therapiehof oder Hinweis, dass Termine über die Hauptpraxis laufen")}</p></li>
+    <li><h3>Termine</h3><p>Telefon {HOF_TEL}. Behandlungstermine gibt es nach Absprache.</p></li>
     <li><h3>Kleidung und Allergien</h3><p>{angabe("therapiehof_hinweise", "Hinweise zu wetterfester Kleidung, Tierhaaren und Allergien")}</p></li>
     <li><h3>Anfahrt und Parken</h3><p>{addr(TH, ", ")}. {angabe("parken_therapiehof", "Anfahrt, Parken und Zugang am Therapiehof")}</p></li>
   </ul>
@@ -612,7 +626,7 @@ seite("ihr-termin/", "Ablauf, Rezept und Kosten",
   <div class="fliesstext">
     <p>Für Physiotherapie und Ergotherapie auf Kosten der gesetzlichen Krankenkasse brauchen Sie eine Heilmittelverordnung. Sie wird von Ihrer Haus- oder Fachärztin beziehungsweise Ihrem Haus- oder Facharzt ausgestellt.</p>
     <p>Die Behandlung sollte in der Regel innerhalb von 28 Tagen nach dem Ausstellungsdatum beginnen. Ist ein dringlicher Behandlungsbedarf angekreuzt, innerhalb von 14 Tagen. Melden Sie sich deshalb bitte bald nach dem Arztbesuch bei uns.</p>
-    <p>Wenn weitere Behandlungen nötig sind, stellt Ihre Ärztin oder Ihr Arzt eine neue Verordnung aus. {ph("Wie läuft es bei Folgeverordnungen, kümmert sich die Praxis um die Rückmeldung an die Ärztin oder den Arzt?")}</p>
+    <p>Wenn weitere Behandlungen nötig sind, stellt Ihre Ärztin oder Ihr Arzt eine neue Verordnung aus. Teilweise kümmern wir uns um die Rückmeldung, oft übernehmen das Patientinnen und Patienten selbst.</p>
   </div>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="kosten"><div class="wrap raster-2">
@@ -621,9 +635,8 @@ seite("ihr-termin/", "Ablauf, Rezept und Kosten",
     <thead><tr><th scope="col">Versicherung</th><th scope="col">Was auf Sie zukommt</th></tr></thead>
     <tbody>
       <tr><th scope="row">Gesetzlich versichert</th><td>10 Euro je Verordnung und 10 Prozent der Behandlungskosten. Kinder und Jugendliche unter 18 Jahren sind befreit, ebenso Menschen mit Befreiungsausweis.</td></tr>
-      <tr><th scope="row">Privat versichert und Beihilfe</th><td>Sie erhalten eine Rechnung und reichen sie bei Ihrer Versicherung ein. {ph("Hinweis auf Preisliste und ob vorab eine Preisübersicht ausgehändigt wird")}</td></tr>
-      <tr><th scope="row">Berufsgenossenschaft</th><td>{ph("Werden BG-Verordnungen angenommen? Dann: Die Kosten übernimmt die Berufsgenossenschaft.")}</td></tr>
-      <tr><th scope="row">Selbstzahler</th><td>Kurse und Entspannungsmassagen können Sie ohne Verordnung buchen. Preise unter <a href="../kurse/">Kurse und Massage</a>.</td></tr>
+      <tr><th scope="row">Privat versichert und Beihilfe</th><td>Sie erhalten eine Rechnung und reichen sie bei Ihrer Versicherung ein. Eine Preisübersicht erhalten Sie auf Anfrage.</td></tr>
+      <tr><th scope="row">Berufsgenossenschaft</th><td>Wir nehmen Verordnungen der Berufsgenossenschaft an. Die Kosten übernimmt die Berufsgenossenschaft.</td></tr>
     </tbody></table></div>
 </div></section>
 <section class="abschnitt" aria-labelledby="erster-termin"><div class="wrap raster-2">
@@ -632,13 +645,12 @@ seite("ihr-termin/", "Ablauf, Rezept und Kosten",
     <p>Zu Beginn sprechen wir über Ihre Beschwerden, Ihre Vorgeschichte und das, was Sie im Alltag wieder können möchten. Danach untersuchen wir Sie und besprechen den Befund mit Ihnen. Auf dieser Grundlage planen wir die weiteren Termine.</p>
     <h3>Bitte mitbringen</h3>
     <ul class="haken"><li>die ärztliche Verordnung</li><li>Ihre Versichertenkarte</li><li>Arztbriefe, Operationsberichte oder Röntgenbefunde, falls vorhanden</li><li>bequeme Kleidung und ein großes Handtuch</li></ul>
-    <p>{ph("Dauer des ersten Termins und ob etwas weiteres mitzubringen ist")}</p>
+    <p>Die Dauer des ersten Termins ist unterschiedlich.</p>
   </div>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="absage"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="absage">Wenn Sie absagen müssen</h2></div>
-  <div class="fliesstext"><p>Bitte sagen Sie so früh wie möglich telefonisch ab: {TEL}. So können wir den Termin an andere Patientinnen und Patienten vergeben.</p>
-  <p>Absagefrist: {angabe("absagefrist", "zum Beispiel 24 Stunden vorher")}. Ausfallgebühr: {angabe("ausfallgebuehr", "ob und in welcher Höhe eine Ausfallgebühr gilt")}</p></div>
+  <div class="fliesstext"><p>Bitte sagen Sie bis 24 Stunden vorher telefonisch ab: {TEL}. So können wir den Termin an andere Patientinnen und Patienten vergeben.</p></div>
 </div></section>
 <section class="abschnitt" aria-labelledby="hausbesuch"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="hausbesuch">Hausbesuch</h2></div>
@@ -659,20 +671,20 @@ seite("ihr-termin/", "Ablauf, Rezept und Kosten",
 {cta("../")}""", [("ihr-termin/", "Ablauf, Rezept und Kosten")], fragen_schema())
 
 # Kurse -----------------------------------------------------------------------
-seite("kurse/", "Kurse und Entspannungsmassage in Memmingen",
-      "Kurse der Praxis Piller in Memmingen: Rückenschule, Beckenboden, Osteoporose, Fitness, Yoga, Marburger Konzentrationstraining. Massage auch als Gutschein.",
+seite("kurse/", "Yoga und Gutscheine in Memmingen",
+      "Yoga-Kurs der Praxis Piller in Memmingen. Klassische Massage und manuelle Lymphdrainage als therapeutische Leistung, Gutscheine in der Praxis.",
       kopf("Kurse und Massage",
-           "Für alle, die etwas für sich tun möchten, auch ohne Verordnung: Gruppenkurse in kleiner Runde und Entspannungsmassagen, die Sie auch verschenken können.",
-           "Ohne Verordnung", [("kurse/", "Kurse und Massage")], "../") + f"""
+           "Zurzeit bieten wir Yoga als Gruppenkurs an. Klassische Massage und manuelle Lymphdrainage gehören zu unseren therapeutischen Leistungen. Gutscheine können Sie in der Praxis erwerben.",
+           "Kurse", [("kurse/", "Kurse und Massage")], "../") + f"""
 <section class="abschnitt" aria-labelledby="kurse-h"><div class="wrap">
   <h2 id="kurse-h">Aktuelle Kurse</h2>
   {kurse_html()}
-  <p>Anmeldung und Fragen: {TEL}. {ph("Gruppengröße und ob Krankenkassen einzelne Kurse bezuschussen")}</p>
+  <p>Anmeldung und Fragen: {TEL}. {ph("Gruppengröße und ob Krankenkassen den Yoga-Kurs bezuschussen")}</p>
 </div></section>
 <section class="abschnitt abschnitt-hell" aria-labelledby="massage-h"><div class="wrap raster-2">
-  <div class="abschnitt-kopf"><h2 id="massage-h">Entspannungsmassage und Gutscheine</h2></div>
-  <div class="fliesstext"><p>Eine Massage zur Entspannung, ohne Rezept und ohne Wartezeit auf eine Verordnung. Als Gutschein ist sie ein Geschenk, über das sich viele freuen.</p>
-  <p>{ph("Massagearten, Dauer, Preise und wie man einen Gutschein erhält")}</p></div>
+  <div class="abschnitt-kopf"><h2 id="massage-h">Massage und Gutscheine</h2></div>
+  <div class="fliesstext"><p>Klassische Massage und manuelle Lymphdrainage bieten wir im Rahmen der Therapie an. Gutscheine können Sie in der Praxis erwerben.</p>
+  <p>{ph("Dauer, Preise und wie Sie einen Gutschein erhalten")}</p></div>
 </div></section>
 {cta("../")}""", [("kurse/", "Kurse und Massage")])
 
@@ -685,7 +697,7 @@ seite("praxis-team/", "Praxis und Team",
 <section class="abschnitt" aria-labelledby="leitung-h"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="leitung-h">Praxisleitung</h2>{foto("Nikolas und Birgit Piller in der Praxis")}</div>
   <div class="fliesstext">
-    <p>Die Praxis führen Nikolas und Birgit Piller. {ph("Inhaberschaft, Rollen und ein persönlicher Satz der beiden zu ihrem Verständnis von Therapie")}</p>
+    <p>Die Praxis führen Nikolas und Birgit Piller. Bei uns steht der Klient im Mittelpunkt.</p>
     <p>Den Therapiehof leitet Sabine Horn.</p>
     <p>Wir bilden uns regelmäßig fort und tauschen uns im Team über Behandlungsverläufe aus, besonders dann, wenn Patientinnen und Patienten in Physiotherapie und Ergotherapie zugleich behandelt werden.</p>
   </div>
@@ -702,7 +714,7 @@ seite("praxis-team/", "Praxis und Team",
 
 # Karriere --------------------------------------------------------------------
 seite("karriere/", "Karriere: Physiotherapie und Ergotherapie in Memmingen",
-      "Jobs in Memmingen: Die Praxis Piller sucht Physiotherapeuten, Ergotherapeuten und Lymphtherapeuten (m/w/d) in Voll- oder Teilzeit.",
+      "Jobs in Memmingen: Die Praxis Piller sucht Physiotherapeuten und Ergotherapeuten (m/w/d) in Voll- oder Teilzeit.",
       kopf("Arbeiten bei der Praxis Piller",
            "Ein großes, eingespieltes Team, zwei Fachbereiche unter einem Dach und ein Therapiehof, den es so in der Region selten gibt. Wir suchen Kolleginnen und Kollegen, die gern mit Menschen arbeiten.",
            "Karriere", [("karriere/", "Karriere")], "../") + f"""
@@ -715,8 +727,8 @@ seite("karriere/", "Karriere: Physiotherapie und Ergotherapie in Memmingen",
   <ul class="liste-linien">
     <li><h3>Arbeit im Team</h3><p>Physiotherapie und Ergotherapie arbeiten Tür an Tür. Fallbesprechungen und kurze Wege gehören zum Alltag.</p></li>
     <li><h3>Ausstattung</h3><p>Zehn Behandlungsräume, ein Trainingsbereich mit Geräten und der Therapiehof für tiergestützte Ergotherapie.</p></li>
-    <li><h3>Fortbildung</h3><p>Wir unterstützen Fortbildungen. {ph("Fortbildungsbudget und freie Tage pro Jahr")}</p></li>
-    <li><h3>Rahmenbedingungen</h3><p>{ph("Gehaltsrahmen, Arbeitszeiten, Urlaubstage und weitere Leistungen")}</p></li>
+    <li><h3>Fortbildung</h3><p>Es gibt ein Fortbildungsbudget und zusätzliche freie Tage für Fortbildung.</p></li>
+    <li><h3>Rahmenbedingungen</h3><p>Die Arbeitszeiten sind flexibel. Dazu kommen ein eingespieltes Team und zwei Fachbereiche unter einem Dach.</p></li>
   </ul>
 </div></section>
 <section class="abschnitt" aria-labelledby="bewerben-h"><div class="wrap raster-2">
@@ -752,7 +764,7 @@ seite("kontakt/", "Kontakt und Anfahrt",
 <section class="abschnitt" aria-labelledby="hof-anfahrt"><div class="wrap raster-2">
   <div class="abschnitt-kopf"><h2 id="hof-anfahrt">Therapiehof</h2><address>{addr(TH)}</address>
   <p><a href="https://www.openstreetmap.org/search?query=Stadtweiherstra%C3%9Fe%2088%2C%2087700%20Memmingen" rel="noopener">Auf OpenStreetMap ansehen</a> <span class="klein">(externe Website)</span></p></div>
-  <div class="fliesstext"><p>{angabe("parken_therapiehof", "Anfahrt, Parken und Zugang am Therapiehof")}</p></div>
+  <div class="fliesstext"><p>Telefon {HOF_TEL}.</p><p>{angabe("parken_therapiehof", "Anfahrt, Parken und Zugang am Therapiehof")}</p></div>
 </div></section>""", [("kontakt/", "Kontakt und Anfahrt")])
 
 # Terminanfrage: Formular aus Entwurf 1 (gleiche Felder, gleiche Prüfung in site.js) ----------------
@@ -767,7 +779,7 @@ seite("termin/", "Terminanfrage",
     <h2 id="form-h">Ihre Anfrage</h2>
     <div class="hinweis-box" role="note"><p><strong>Bitte keine Beschwerden oder Diagnosen eintragen.</strong> Darüber sprechen wir persönlich am Telefon oder in der Praxis.</p><p>Die Anfrage ist unverbindlich und noch kein fester Termin. {angabe("antwortzeit", "Antwortzeit, zum Beispiel innerhalb eines Werktags")}</p></div>
     {NOTFALL}
-    <p class="demo-hinweis"><strong>Hinweis zum Entwurf:</strong> Dieses Formular sendet nichts. {ph("Welche Praxissoftware wird genutzt und kann sie Anfragen oder Online-Termine annehmen?")}</p>
+    <p class="demo-hinweis"><strong>Hinweis zum Entwurf:</strong> Dieses Formular sendet nichts. Eine Online-Buchung ist nicht vorgesehen. Bitte rufen Sie uns an oder nutzen Sie das Formular.</p>
   </div>
   <div class="formular">
     <noscript><p class="hinweis-box">Im Entwurf braucht das Formular JavaScript. Bitte rufen Sie an: {D["telefon_anzeige"]}.</p></noscript>
@@ -779,10 +791,70 @@ seite("termin/", "Terminanfrage",
 # Rechtliches und Leichte Sprache aus Entwurf 1 (gleiche Inhalte, in diesem Rahmen) ----------------
 BESCHREIBUNG = {
     "leichte-sprache/": "Die Praxis Piller in Memmingen in Leichter Sprache: was Physiotherapie und Ergotherapie sind, wo wir sind und wie Sie einen Termin bekommen.",
-    "impressum/": "Impressum der Praxis Piller, Krankengymnastik und Ergotherapie in Memmingen: Anbieter, Kontakt, Berufsbezeichnungen und Aufsichtsbehörde.",
+    "impressum/": "Impressum der Praxis Piller, Physio- und Ergotherapie in Memmingen: Anbieter, Kontakt, Berufsbezeichnungen und Aufsichtsbehörde.",
     "datenschutz/": "Datenschutzerklärung der Praxis Piller in Memmingen: welche Daten die Website verarbeitet, wofür, wie lange und welche Rechte Sie haben.",
     "barrierefreiheit/": "Erklärung zur Barrierefreiheit der Website der Praxis Piller in Memmingen: Stand der Umsetzung, bekannte Einschränkungen und Kontakt für Rückmeldungen.",
 }
+def ersetze_ph(body, nadel, ersatz):
+    """Ersetzt einen sichtbaren Platzhalter-Span, dessen Text die Nadel enthält."""
+    def tausch(m):
+        return ersatz if nadel in m.group(0) else m.group(0)
+    return re.sub(r'<span class="ph"><span class="ph-k">Platzhalter:</span>.*?</span>', tausch, body, flags=re.S)
+
+
+def v4_rechtstexte(path, body):
+    """Bestätigte Angaben in den Rechtstexten aus Entwurf 1 nachziehen, offene Punkte als Platzhalter lassen."""
+    body = ersetze_ph(body, "gültige E-Mail-Adresse", email())
+    if path == "impressum/":
+        body = body.replace(
+            f"<p>Praxis Piller<br>Nikolas und Birgit Piller<br>{addr(HP)}</p>",
+            f"<p>{esc(NAME)}<br>Rechtsform: Gesellschaft bürgerlichen Rechts (GbR)<br>{addr(HP)}</p>")
+        body = ersetze_ph(body, "offizieller Praxisname, Rechtsform und vertretungsberechtigte Personen",
+                          ph("Vertretungsberechtigte Gesellschafterinnen und Gesellschafter der GbR"))
+        body = body.replace(
+            "<p>Staatlich anerkannte Krankengymnastin, verliehen in Bayern (Deutschland)<br>Staatlich anerkannter Ergotherapeut, verliehen in Bayern (Deutschland)</p>",
+            "<p>Birgit Piller, Physiotherapeutin<br>Nikolas Piller, Ergotherapeut</p>")
+        body = ersetze_ph(body, "Welche Person trägt welche Berufsbezeichnung? Weitere Berufsbezeichnungen im Team?",
+                          ph("Land, in dem die Berufserlaubnis erteilt wurde"))
+        body = ersetze_ph(body, "Umsatzsteuer-Identifikationsnummer, falls vorhanden",
+                          "Eine Umsatzsteuer-Identifikationsnummer ist nicht vorhanden.")
+    elif path == "datenschutz/":
+        body = body.replace(
+            f"<p>Praxis Piller, Nikolas und Birgit Piller<br>{addr(HP)}<br>Telefon: {TEL}<br>E-Mail: {email()}</p>",
+            f"<p>{esc(NAME)}<br>{addr(HP)}<br>Telefon: {TEL}<br>E-Mail: {email()}</p>")
+        body = ersetze_ph(body, "Ist eine Person benannt? Wenn ja, Kontakt",
+                          "Nikolas Piller")
+        body = ersetze_ph(body, "Löschfrist für Anfragen",
+                          "Wir löschen die Angaben, sobald der Zweck erledigt ist.")
+        body = ersetze_ph(body, "Löschfrist für Bewerbungen",
+                          "Wir löschen Bewerbungen, sobald der Zweck erledigt ist.")
+        body = body.replace("Stand: 27.11.2026 (Entwurf)", f"Stand: {STAND} (Entwurf)")
+    elif path == "leichte-sprache/":
+        body = ersetze_ph(
+            body,
+            "Öffnungszeiten in Leichter Sprache, sobald sie feststehen",
+            "Unsere Anmeldung ist Montag bis Donnerstag von 8 Uhr bis 17 Uhr da.<br>Freitag von 8 Uhr bis 12 Uhr.<br>Behandlungstermine gibt es nach Absprache auch früher oder später.")
+        body = body.replace(
+            "<p>Sie können nicht in die Praxis kommen?<br>Dann kommen wir zu Ihnen.<br>Dafür brauchen Sie ein Rezept.<br>Auf dem Rezept steht dann: Haus-Besuch.</p>",
+            "<p>Sie können nicht in die Praxis kommen?<br>Dann kommen wir zu Ihnen.<br>Dafür brauchen Sie ein Rezept.<br>Auf dem Rezept steht dann: Haus-Besuch.<br>Wir kommen im Umkreis von 5 bis 10 Kilometern.<br>Und nur, wenn Sie uns fragen.<br>Im Moment haben wir dafür wenig freie Termine.</p>")
+        body = body.replace(
+            "<p>Die Praxis ist im Post-Gebäude.<br>Sie ist im Erdgeschoss.<br>Gehen Sie durch den Haupt-Eingang.<br>Dann links.</p>",
+            "<p>Die Praxis ist im Post-Gebäude.<br>Sie ist im Erdgeschoss.<br>Alles ist ohne Stufen erreichbar.<br>Die Türen sind mindestens 90 Zentimeter breit.<br>Es gibt ein WC ohne Barrieren.<br>Gehen Sie durch den Haupt-Eingang.<br>Dann links.</p>")
+    elif path == "barrierefreiheit/":
+        body = body.replace(
+            "<li>Viele Angaben sind noch Platzhalter, zum Beispiel die Öffnungszeiten.</li>",
+            "<li>Einige Angaben sind noch Platzhalter, zum Beispiel im Impressum.</li>")
+        body = ersetze_ph(
+            body,
+            "Zugang, Türen, WC, Parken",
+            "Hauptpraxis: Eingang ohne Stufen, Türen mindestens 90 cm breit, barrierefreies WC, ebenerdig im Erdgeschoss. Therapiehof: Zugang ohne Stufen, barrierefreies WC, Parkplätze direkt am Hof.")
+        # 19 Beschäftigte: Kleinstunternehmen-Hinweis nicht als offen stehen lassen
+        body = body.replace(
+            "Kleinstunternehmen sind ausgenommen. Ob das für die Praxis gilt, ist noch nicht geprüft. Diese Seite ist trotzdem barrierefrei gebaut.",
+            "Die Praxis hat 19 Beschäftigte. Ob das Gesetz im Einzelnen für diese Website gilt, ist noch nicht geprüft. Diese Seite ist trotzdem barrierefrei gebaut.")
+    return body
+
+
 def v1(path, h1=None):
     t, desc, h, body = B.pages[path]
     body = C.cms_v2(body, "../").replace('class="cta"', 'class="cta-alt"')
@@ -791,6 +863,7 @@ def v1(path, h1=None):
     body = re.sub(r'<span class="ph"><strong class="ph-label">Bitte festlegen:</strong> \[\[PLATZHALTER: (.*?)\]\]</span>',
                   lambda m: ph(m.group(1).rstrip(".")), body, flags=re.S)
     assert "[[" not in body, path
+    body = v4_rechtstexte(path, body)
     desc = BESCHREIBUNG.get(path, desc)
     return t, desc, kopf(h1 or h, "", "", [(path, h1 or h)], "../") + f'<section class="abschnitt"><div class="wrap"><div class="fliesstext rechtstext">{body}</div></div></section>'
 
@@ -841,7 +914,7 @@ def main():
         t = f.read_text(encoding="utf-8")
         alle += [re.sub(r"<[^>]+>", "", m) for m in re.findall(r'<span class="ph-k">Platzhalter:</span> (.*?)</span>(?=[^<]*(?:<|$))', t)]
         alle += re.findall(r"\[\[PLATZHALTER: (.*?)\]\]", t)
-    seen = list(dict.fromkeys(PH + [re.sub(r"<[^>]+>", "", x) for x in alle]))
+    seen = list(dict.fromkeys([re.sub(r"<[^>]+>", "", x) for x in alle]))
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/platzhalter-v4.md").write_text("# Platzhalter in Entwurf 4\n\n" + "\n".join(f"{i+1}. {p}" for i, p in enumerate(seen)) + "\n", encoding="utf-8")
     print(f"Entwurf 4: {len(P)} Seiten, {len(seen)} Platzhalter")

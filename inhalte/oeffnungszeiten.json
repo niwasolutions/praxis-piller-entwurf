@@ -1,4 +1,13 @@
 {
-  "zeilen": [],
-  "zusatz": "Individuelle Termine und Hausbesuche nach Absprache."
+  "zeilen": [
+    {
+      "tage": "Montag bis Donnerstag",
+      "zeiten": "8:00 bis 17:00 Uhr"
+    },
+    {
+      "tage": "Freitag",
+      "zeiten": "8:00 bis 12:00 Uhr"
+    }
+  ],
+  "zusatz": "Das sind die Zeiten der Rezeption. Behandlungstermine gibt es nach Absprache auch früher oder später."
 }

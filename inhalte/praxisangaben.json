@@ -1,15 +1,15 @@
 {
-  "email": "",
-  "gruendungsjahr": "",
-  "anzahl_team": "",
-  "abrechnung": "",
-  "absagefrist": "",
+  "email": "kontakt@praxis-piller.de",
+  "gruendungsjahr": "1985",
+  "anzahl_team": "15",
+  "abrechnung": "Gesetzlich und privat Versicherte, Beihilfe und Berufsgenossenschaft",
+  "absagefrist": "Bitte sagen Sie bis 24 Stunden vorher telefonisch ab.",
   "ausfallgebuehr": "",
-  "hausbesuch_gebiet": "",
-  "antwortzeit": "",
-  "zugang": "",
-  "therapiehof_kontakt": "",
-  "therapiehof_hinweise": "",
-  "parken_therapiehof": "",
-  "bewerbung_kontakt": ""
+  "hausbesuch_gebiet": "Im Umkreis von 5 bis 10 km um Memmingen, nur auf Anfrage. Derzeit ist die Kapazität begrenzt.",
+  "antwortzeit": "Wir antworten in der Regel am selben Werktag.",
+  "zugang": "Der Eingang ist ohne Stufen, die Türen sind mindestens 90 cm breit, es gibt ein barrierefreies WC. Die Praxis liegt ebenerdig im Erdgeschoss.",
+  "therapiehof_kontakt": "0176 61062084",
+  "therapiehof_hinweise": "Bitte tragen Sie Kleidung, die schmutzig werden darf. Wenn Sie allergisch auf Tierhaare, Heu oder Stroh reagieren, sprechen Sie uns vor dem Termin gern an.",
+  "parken_therapiehof": "Stadtweiherstraße 88, Parken direkt vor der Tür.",
+  "bewerbung_kontakt": "Nikolas und Birgit Piller"
 }

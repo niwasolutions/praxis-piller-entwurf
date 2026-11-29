@@ -1,7 +1,7 @@
 [
   {
     "name": "Yoga",
-    "beschreibung": "Neu bei uns.",
+    "beschreibung": "Yoga in der Gruppe.",
     "termine": "",
     "preis": "",
     "aktiv": true
@@ -11,41 +11,41 @@
     "beschreibung": "Übungen und Wissen für einen kräftigen Rücken.",
     "termine": "",
     "preis": "",
-    "aktiv": true
+    "aktiv": false
   },
   {
     "name": "Beckenbodengymnastik",
     "beschreibung": "Übungen für die Muskeln des Beckenbodens.",
     "termine": "",
     "preis": "",
-    "aktiv": true
+    "aktiv": false
   },
   {
     "name": "Osteoporosegymnastik",
     "beschreibung": "Gymnastik bei Osteoporose.",
     "termine": "",
     "preis": "",
-    "aktiv": true
+    "aktiv": false
   },
   {
     "name": "Fitnessgymnastik",
     "beschreibung": "Gymnastik für Kraft und Beweglichkeit.",
     "termine": "",
     "preis": "",
-    "aktiv": true
+    "aktiv": false
   },
   {
     "name": "Gerätetherapie",
     "beschreibung": "Training an Geräten für Kinder, Jugendliche und Erwachsene.",
     "termine": "",
     "preis": "",
-    "aktiv": true
+    "aktiv": false
   },
   {
     "name": "Marburger Konzentrationstraining",
     "beschreibung": "Ein Training für Konzentration und Arbeitsverhalten.",
     "termine": "",
     "preis": "",
-    "aktiv": true
+    "aktiv": false
   }
 ]

@@ -1,20 +1,20 @@
 [
   {
-    "titel": "Ergotherapeut (m/w/d)",
+    "titel": "Physiotherapeut (m/w/d)",
     "umfang": "Vollzeit oder Teilzeit",
-    "beschreibung": "",
+    "beschreibung": "Physiotherapie aller Art.",
     "aktiv": true
   },
   {
-    "titel": "Physiotherapeut (m/w/d)",
+    "titel": "Ergotherapeut (m/w/d)",
     "umfang": "Vollzeit oder Teilzeit",
-    "beschreibung": "",
+    "beschreibung": "Ergotherapie.",
     "aktiv": true
   },
   {
     "titel": "Lymphtherapeut (m/w/d)",
     "umfang": "Vollzeit oder Teilzeit",
     "beschreibung": "",
-    "aktiv": true
+    "aktiv": false
   }
 ]
